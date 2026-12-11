@@ -116,7 +116,7 @@ unos 8 GB libres en disco (el modelo fusionado ocupa 4,28 GB).
 
 ```powershell
 # 1. Clonar el repositorio
-git clone <URL-del-repositorio>
+git clone https://github.com/RALC-TIE-CREATOR/estrella-bebe-ia.git
 cd estrella-bebe-ia
 
 # 2. Instalar las dependencias del agente
