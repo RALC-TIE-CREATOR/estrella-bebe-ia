@@ -1,0 +1,38 @@
+# Dependencias de Estrella — bebé IA local
+# Trabajo final del curso Intel AI for Future Workforce — Agentic AI.
+# Preparado por Kalinda Vega, 2026-12-11.
+# Versiones verificadas contra el código y los entornos reales el
+# 2026-12-11 (pip freeze del Python 3.11 de Windows y site-packages de
+# .venv-entrenar en WSL).
+#
+# Requisito del sistema (no es un paquete de Python):
+#   Ollama 0.40.21 — runtime de inferencia local (modelo qwen3.5:4b y
+#   el modelo del agente creado en local desde el GGUF fusionado).
+
+# ---------------------------------------------------------------------------
+# Agente (Windows, Python 3.11.9) — lo mínimo para correr agente_bebe.py
+# ---------------------------------------------------------------------------
+# Cliente de Ollama: el agente habla con el modelo local por su API.
+# (La importación es opcional en el código: sin la librería, el agente
+# solo corre su auto-prueba.)
+ollama==0.6.5
+# La maestra Gemini se llama por HTTP con la biblioteca estándar
+# (urllib.request en comunicacion.py): NO hace falta ningún paquete
+# cliente. La llave va por variable de entorno GEMINI_API_KEY, nunca
+# en el código (ver env_example).
+
+# ---------------------------------------------------------------------------
+# Entrenamiento y práctica enrutada (WSL, .venv-entrenar, con GPU)
+# Solo hace falta para entrenar adaptadores LoRA y para la práctica a mano
+# por el camino enrutado (enrutador.py carga la base en 4-bit).
+# El agente de Windows NO necesita nada de esta sección.
+# Receta LoRA usada: r=8, alpha=16, dropout 0.05,
+# targets q/k/v/o/gate/up/down, QLoRA 4-bit sobre Qwen3-4B.
+# ---------------------------------------------------------------------------
+torch==2.14.1+cu126
+transformers==5.26.0
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.50.2
+datasets==5.2.0
+numpy==2.5.5

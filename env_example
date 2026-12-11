@@ -1,0 +1,14 @@
+# Variables de entorno de Estrella — bebé IA local
+# Trabajo final del curso Intel AI for Future Workforce — Agentic AI.
+# Preparado por Kalinda Vega, 2026-12-11.
+#
+# Instrucciones:
+#   1. Copia este archivo como .env  (en Windows:  copy env_example .env)
+#   2. Escribe tus valores reales en .env.
+#   3. NUNCA subas .env al repositorio: está excluido en .gitignore.
+#      Este archivo (env_example) solo trae marcadores, ninguna llave real.
+#
+# Llave de la API de Gemini: la maestra que enseña temas nuevos al bebé.
+# Solo se necesita para el autoaprendizaje (aprender_nuevo.py); el agente
+# y la práctica a mano funcionan sin ella, en local y sin internet.
+GEMINI_API_KEY=

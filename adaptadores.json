@@ -1,0 +1,61 @@
+{
+  "adaptadores": {
+    "multiplicar": {
+      "aceptado": true,
+      "carpeta": "lora_multiplicar",
+      "datos": "datos_entrenamiento_multiplicar.jsonl",
+      "examen": {
+        "aciertos": 47,
+        "fecha": "2026-12-09",
+        "minimo": 45,
+        "total": 50
+      }
+    },
+    "resta": {
+      "aceptado": true,
+      "carpeta": "lora_resta",
+      "datos": "datos_entrenamiento_resta.jsonl",
+      "examen": {
+        "aciertos": 49,
+        "fecha": "2026-12-07",
+        "minimo": 45,
+        "total": 50
+      }
+    },
+    "signos": {
+      "aceptado": true,
+      "carpeta": "lora_signos",
+      "datos": "datos_entrenamiento_signos.jsonl",
+      "examen": {
+        "aciertos": 49,
+        "fecha": "2026-12-08",
+        "minimo": 45,
+        "total": 50
+      }
+    },
+    "suma": {
+      "aceptado": true,
+      "carpeta": "lora_suma_eos",
+      "datos": "datos_entrenamiento_suma.jsonl",
+      "examen": {
+        "aciertos": 50,
+        "fecha": "2026-12-10",
+        "minimo": 45,
+        "total": 50
+      },
+      "reemplaza": {
+        "carpeta": "lora_suma",
+        "aceptado": false,
+        "motivo": "Cicla en crudo por el camino enrutado: 18/50 en examen ciego 2026-12-10 (Pieza 18). Se conserva como respaldo, no se usa.",
+        "examen_enrutado": {
+          "aciertos": 18,
+          "fecha": "2026-12-10",
+          "minimo": 45,
+          "total": 50
+        }
+      }
+    }
+  },
+  "nota": "Registro de adaptadores dedicados de Estrella. Solo los aceptados (examen ciego >= 45/50) los usa el enrutador. Los exámenes son los medidos por el camino crudo 4-bit, examen ciego de 50 por tema, mínimo 45. Suma usa lora_suma_eos desde 2026-12-10 (reentrenada con el parche EOS); lora_suma queda como respaldo no aceptado.",
+  "version": 2
+}

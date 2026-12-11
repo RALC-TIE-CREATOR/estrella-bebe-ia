@@ -1,0 +1,48 @@
+# .gitignore — Estrella, bebé IA local
+# Trabajo final del curso Intel AI for Future Workforce — Agentic AI.
+# Preparado por Kalinda Vega, 2026-12-11.
+#
+# Regla: al repositorio va el código y la documentación. NO van modelos,
+# llaves, logs ni entornos. El modelo base se descarga con
+# `ollama pull qwen3.5:4b` y el del agente se crea desde el Modelfile.
+
+# --- Llaves y secretos: nunca al repositorio ---
+.env
+*.env
+!env_example
+
+# --- Modelos: se descargan o se crean en local, no se suben ---
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+modelo_base_Qwen3-4B/
+modelo_fusionado*/
+lora_*/
+adaptadores/
+
+# --- Entornos virtuales y cachés de Python ---
+.venv-entrenar/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Logs y estado de sesión (pueden contener datos personales) ---
+*.log
+sesion.jsonl
+episodios.jsonl
+errores_gemini.jsonl
+
+# --- Temporales de entrenamiento y conversión ---
+llama.cpp/
+checkpoints/
+*.tmp
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
