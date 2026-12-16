@@ -3,7 +3,8 @@
 # Decisión de Rubén (2026-12-10, opción A): el LoRA conjunto tocó techo
 # (resta 30→42→44→32) y se cerró. La práctica a mano ya no abre siempre
 # el mismo cuaderno: el runtime abre el adaptador dedicado del tema que
-# se practica — lora_suma, lora_resta, lora_signos o lora_multiplicar —,
+# se practica — lora_suma, lora_resta, lora_signos, lora_multiplicar
+# o lora_dividir_con_resto —,
 # cada uno medido por separado en examen ciego.
 #
 # CÓMO CARGA:
@@ -19,8 +20,9 @@
 #   adaptador dedicado (entrenar_lora.py, `_responder_con_lora`):
 #   texto plano "Responde solo con el número, sin palabras." más la
 #   pregunta, sin ChatML y sin system largo. El adaptador escribe sus
-#   pasos y cierra con "Respuesta: N"; el que califica toma el ÚLTIMO
-#   número, como siempre.
+#   pasos y cierra con "Respuesta: N" (en división con resto:
+#   "Respuesta: cociente N, resto R"); el que califica toma el último
+#   número o la pareja explícita, según el tema.
 #
 # DÓNDE CORRE:
 #   Solo en el venv de entrenamiento de WSL (.venv-entrenar), que es
@@ -65,14 +67,20 @@ class AdaptadorRoto(Exception):
 
 
 def clasificar_tema(tema: str):
-    """Normaliza el texto del tema a una de las cuatro claves.
+    """Normaliza el texto del tema a una clave de adaptador.
 
     Por palabras completas, no por subcadena: "dividir con resto"
     NO es resta ("resto" no es "restar"). El tema exterior manda:
     un ejercicio de signos contiene una resta dentro, pero se
     practica como signos.
     """
-    palabras = (tema or "").lower().replace("-", " ").split()
+    texto = (tema or "").lower().replace("-", " ").replace("_", " ")
+    texto = texto.replace("ó", "o")
+    palabras = texto.split()
+    if (any(palabra.startswith(("divid", "divis"))
+            for palabra in palabras)
+            and any(palabra == "resto" for palabra in palabras)):
+        return "dividir_con_resto"
     if any(palabra.startswith("signo") for palabra in palabras):
         return "signos"
     if any(palabra.startswith("multiplic") for palabra in palabras):
@@ -101,7 +109,7 @@ def leer_registro(carpeta: Path = CARPETA) -> dict:
 
 
 class Enrutador:
-    """Una base en 4-bit, cuatro adaptadores, uno activo a la vez."""
+    """Una base en 4-bit y adaptadores dedicados, uno activo a la vez."""
 
     def __init__(self, carpeta: Path = CARPETA):
         self.carpeta = Path(carpeta)
@@ -252,7 +260,9 @@ def _prueba() -> None:
     assert clasificar_tema("ley de los signos") == "signos"
     assert clasificar_tema("multiplicar por columnas") == "multiplicar"
     assert clasificar_tema("multiplicar por 2 cifras") == "multiplicar"
-    assert clasificar_tema("dividir con resto") is None
+    assert clasificar_tema("dividir con resto") == "dividir_con_resto"
+    assert clasificar_tema("dividir_con_resto") == "dividir_con_resto"
+    assert clasificar_tema("división con resto") == "dividir_con_resto"
     assert clasificar_tema("geometría: áreas") is None
     assert clasificar_tema("problemas en varios pasos") is None
     assert clasificar_tema("sumar y restar") == "resta"

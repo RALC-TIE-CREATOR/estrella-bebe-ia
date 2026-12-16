@@ -84,6 +84,7 @@ from cuaderno import (abrir_cuaderno, anotar_paso,
                       nuevo_cuaderno, texto_estado as cuaderno_estado,
                       valor_de_paso)
 from comunicacion import leer_leccion, pedir_leccion, preguntar_a_gemini
+from conversacional import es_pregunta_de_calculo, responder_conversacional
 from preguntar_a_kalinda import pedir_leccion_a_kalinda, preguntar_a_kalinda
 from consolidar import consolidar
 from identidad import (crear_identidad, leer_modo, leer_modo_memoria,
@@ -410,6 +411,29 @@ def preguntar_al_bebe(texto_usuario: str, mensajes: list,
     # viene compactada cuando se llena.
     con_herramientas = accion in ("usar_herramienta",
                                   "verificar_con_herramienta")
+    # Pieza 19: ruta conversacional. El fusionado responde vacío
+    # en chat directo (2026-12-16, 5/5); la conversación general
+    # va a la base local con identidad del runtime
+    # (conversacional.py). La aritmética sigue por herramientas/
+    # respaldo y la práctica por adaptadores enrutados: esta
+    # ruta no sustituye ninguna de las dos.
+    if not a_mano and not es_pregunta_de_calculo(texto_usuario):
+        texto_final = responder_conversacional(
+            texto_usuario, mensajes, ollama, desarrollo=desarrollo)
+        if not texto_final:
+            texto_final = ("Perdón, papá, me quedé sin palabras. "
+                           "¿Me lo preguntas otra vez?")
+        guardar("bebe", texto=texto_final)
+        mensajes_nuevos = mensajes + [
+            {"role": "user", "content": texto_usuario},
+            {"role": "assistant", "content": texto_final}]
+        if len(mensajes_nuevos) > 8:
+            compactado = compactar_trabajo(
+                [_mensaje_sistema(memoria)] + mensajes_nuevos)
+            mensajes_nuevos = compactado["mensajes"][1:]
+            print(f"Compacté el trabajo: podé {compactado['podados']} "
+                  "mensajes viejos, guardé tu pregunta y mi respuesta.")
+        return texto_final, mensajes_nuevos
     mensajes_turno = ([_mensaje_sistema(memoria, a_mano=a_mano)]
                       + list(mensajes)
                       + [{"role": "user", "content": texto_usuario}])

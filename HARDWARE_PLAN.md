@@ -27,8 +27,9 @@ declarado y el hardware en uso sean el mismo.
   (base en disco) a **4,28 GB** (GGUF). El modelo del agente
   (`estrella-suma-resta-signos-multiplicar`) es esa fusión cuantizada.
 - **Runtime de inferencia:** **Ollama 0.40.21**, servido en local. No se
-  usa OpenVINO: decisión del estudiante, acordada con el profesor, porque
-  Ollama es el runtime que ya corre el modelo en esta máquina. La
+  usa OpenVINO: es una decisión documentada del estudiante, a criterio del
+  profesor y sin afirmar un acuerdo cerrado con él, porque Ollama es el
+  runtime que ya corre el modelo en esta máquina. La
   equivalencia que se documenta es la misma idea — modelo local,
   cuantizado, servido en local — con otro runtime.
 - **Adaptadores LoRA por tema:** ~**66 MB** cada uno (r=8, alpha=16,

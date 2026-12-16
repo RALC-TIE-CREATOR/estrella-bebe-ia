@@ -1,0 +1,1494 @@
+{
+  "fecha": "2026-12-16T12:14:15",
+  "tema": "dividir_con_resto",
+  "formato": "Respuesta: cociente N, resto R",
+  "rango": {
+    "dividendo": "10..99",
+    "divisor": "2..9",
+    "exacta": false
+  },
+  "entrenamiento": {
+    "datos": "datos_entrenamiento_dividir_con_resto.jsonl",
+    "filas": 100,
+    "adaptador": "lora_dividir_con_resto",
+    "receta": "r=8, alpha=16, dropout=0.05, targets q/k/v/o/gate/up/down, 3 épocas, EOS, Qwen3-4B 4-bit QLoRA",
+    "pasos": 75,
+    "train_runtime_s": 1533,
+    "train_loss": 0.1558,
+    "examen_interno_antes_ollama": "0/50",
+    "examen_interno_despues_raw": "50/50",
+    "log": "entrenar_dividir_con_resto_2026-12-16.log"
+  },
+  "examen_enrutado": {
+    "tema": "dividir_con_resto",
+    "total": 50,
+    "aciertos": 50,
+    "minimo": 45,
+    "pasa": true,
+    "semilla_examen": 12345,
+    "semilla_entrenamiento": 7,
+    "fallos": [],
+    "nota": "Examen del modelo, con clave de Python. Ciego: semilla distinta y sin números entrenados.",
+    "segundos": 1306.5,
+    "detalle": [
+      {
+        "n": 1,
+        "pregunta": "¿cuánto es 48/7 con resto?",
+        "esperado": {
+          "cociente": 6,
+          "resto": 6
+        },
+        "dijo": {
+          "cociente": 6,
+          "resto": 6
+        },
+        "bien": true,
+        "segundos": 41.1,
+        "respuesta_cruda": "Divido las decenas: 4 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 4-0=4, resto parcial 4. Bajo el 8: junto 48. Divido 48 entre 7: cabe 6, escribo 6. Multiplico 6x7=42. Resto 48-42=6, resto 6. Cociente: 6. Respuesta: cociente 6, resto 6"
+      },
+      {
+        "n": 2,
+        "pregunta": "¿cuánto es 34/6 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 4
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 4
+        },
+        "bien": true,
+        "segundos": 26.2,
+        "respuesta_cruda": "Divido las decenas: 3 entre 6 cabe 0, escribo 0. Multiplico 0x6=0. Resto 3-0=3, resto parcial 3. Bajo el 4: junto 34. Divido 34 entre 6: cabe 5, escribo 5. Multiplico 5x6=30. Resto 34-30=4, resto 4. Cociente: 5. Respuesta: cociente 5, resto 4"
+      },
+      {
+        "n": 3,
+        "pregunta": "¿cuánto es 82/8 con resto?",
+        "esperado": {
+          "cociente": 10,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 10,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 22.4,
+        "respuesta_cruda": "Divido las decenas: 8 entre 8 cabe 1, escribo 1. Multiplico 1x8=8. Resto 8-8=0, resto parcial 0. Bajo el 2: junto 2. Divido 2 entre 8: cabe 0, escribo 0. Multiplico 0x8=0. Resto 2-0=2, resto 2. Cociente: 10. Respuesta: cociente 10, resto 2"
+      },
+      {
+        "n": 4,
+        "pregunta": "¿cuánto es 30/7 con resto?",
+        "esperado": {
+          "cociente": 4,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 4,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 24.9,
+        "respuesta_cruda": "Divido las decenas: 3 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 3-0=3, resto parcial 3. Bajo el 0: junto 30. Divido 30 entre 7: cabe 4, escribo 4. Multiplico 4x7=28. Resto 30-28=2, resto 2. Cociente: 4. Respuesta: cociente 4, resto 2"
+      },
+      {
+        "n": 5,
+        "pregunta": "¿cuánto es 43/4 con resto?",
+        "esperado": {
+          "cociente": 10,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 10,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 30.7,
+        "respuesta_cruda": "Divido las decenas: 4 entre 4 cabe 1, escribo 1. Multiplico 1x4=4. Resto 4-4=0, resto parcial 0. Bajo el 3: junto 3. Divido 3 entre 4: cabe 0, escribo 0. Multiplico 0x4=0. Resto 3-0=3, resto 3. Cociente: 10. Respuesta: cociente 10, resto 3"
+      },
+      {
+        "n": 6,
+        "pregunta": "¿cuánto es 55/3 con resto?",
+        "esperado": {
+          "cociente": 18,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 18,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 29.1,
+        "respuesta_cruda": "Divido las decenas: 5 entre 3 cabe 1, escribo 1. Multiplico 1x3=3. Resto 5-3=2, resto parcial 2. Bajo el 5: junto 25. Divido 25 entre 3: cabe 8, escribo 8. Multiplico 8x3=24. Resto 25-24=1, resto 1. Cociente: 18. Respuesta: cociente 18, resto 1"
+      },
+      {
+        "n": 7,
+        "pregunta": "¿cuánto es 77/8 con resto?",
+        "esperado": {
+          "cociente": 9,
+          "resto": 5
+        },
+        "dijo": {
+          "cociente": 9,
+          "resto": 5
+        },
+        "bien": true,
+        "segundos": 26.2,
+        "respuesta_cruda": "Divido las decenas: 7 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 7-0=7, resto parcial 7. Bajo el 7: junto 77. Divido 77 entre 8: cabe 9, escribo 9. Multiplico 9x8=72. Resto 77-72=5, resto 5. Cociente: 9. Respuesta: cociente 9, resto 5"
+      },
+      {
+        "n": 8,
+        "pregunta": "¿cuánto es 28/5 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 26.3,
+        "respuesta_cruda": "Divido las decenas: 2 entre 5 cabe 0, escribo 0. Multiplico 0x5=0. Resto 2-0=2, resto parcial 2. Bajo el 8: junto 28. Divido 28 entre 5: cabe 5, escribo 5. Multiplico 5x5=25. Resto 28-25=3, resto 3. Cociente: 5. Respuesta: cociente 5, resto 3"
+      },
+      {
+        "n": 9,
+        "pregunta": "¿cuánto es 13/9 con resto?",
+        "esperado": {
+          "cociente": 1,
+          "resto": 4
+        },
+        "dijo": {
+          "cociente": 1,
+          "resto": 4
+        },
+        "bien": true,
+        "segundos": 25.1,
+        "respuesta_cruda": "Divido las decenas: 1 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 1-0=1, resto parcial 1. Bajo el 3: junto 13. Divido 13 entre 9: cabe 1, escribo 1. Multiplico 1x9=9. Resto 13-9=4, resto 4. Cociente: 1. Respuesta: cociente 1, resto 4"
+      },
+      {
+        "n": 10,
+        "pregunta": "¿cuánto es 53/2 con resto?",
+        "esperado": {
+          "cociente": 26,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 26,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 26.3,
+        "respuesta_cruda": "Divido las decenas: 5 entre 2 cabe 2, escribo 2. Multiplico 2x2=4. Resto 5-4=1, resto parcial 1. Bajo el 3: junto 13. Divido 13 entre 2: cabe 6, escribo 6. Multiplico 6x2=12. Resto 13-12=1, resto 1. Cociente: 26. Respuesta: cociente 26, resto 1"
+      },
+      {
+        "n": 11,
+        "pregunta": "¿cuánto es 75/8 con resto?",
+        "esperado": {
+          "cociente": 9,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 9,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 25.8,
+        "respuesta_cruda": "Divido las decenas: 7 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 7-0=7, resto parcial 7. Bajo el 5: junto 75. Divido 75 entre 8: cabe 9, escribo 9. Multiplico 9x8=72. Resto 75-72=3, resto 3. Cociente: 9. Respuesta: cociente 9, resto 3"
+      },
+      {
+        "n": 12,
+        "pregunta": "¿cuánto es 94/4 con resto?",
+        "esperado": {
+          "cociente": 23,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 23,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 24.9,
+        "respuesta_cruda": "Divido las decenas: 9 entre 4 cabe 2, escribo 2. Multiplico 2x4=8. Resto 9-8=1, resto parcial 1. Bajo el 4: junto 14. Divido 14 entre 4: cabe 3, escribo 3. Multiplico 3x4=12. Resto 14-12=2, resto 2. Cociente: 23. Respuesta: cociente 23, resto 2"
+      },
+      {
+        "n": 13,
+        "pregunta": "¿cuánto es 93/8 con resto?",
+        "esperado": {
+          "cociente": 11,
+          "resto": 5
+        },
+        "dijo": {
+          "cociente": 11,
+          "resto": 5
+        },
+        "bien": true,
+        "segundos": 24.7,
+        "respuesta_cruda": "Divido las decenas: 9 entre 8 cabe 1, escribo 1. Multiplico 1x8=8. Resto 9-8=1, resto parcial 1. Bajo el 3: junto 13. Divido 13 entre 8: cabe 1, escribo 1. Multiplico 1x8=8. Resto 13-8=5, resto 5. Cociente: 11. Respuesta: cociente 11, resto 5"
+      },
+      {
+        "n": 14,
+        "pregunta": "¿cuánto es 23/4 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 23.5,
+        "respuesta_cruda": "Divido las decenas: 2 entre 4 cabe 0, escribo 0. Multiplico 0x4=0. Resto 2-0=2, resto parcial 2. Bajo el 3: junto 23. Divido 23 entre 4: cabe 5, escribo 5. Multiplico 5x4=20. Resto 23-20=3, resto 3. Cociente: 5. Respuesta: cociente 5, resto 3"
+      },
+      {
+        "n": 15,
+        "pregunta": "¿cuánto es 58/5 con resto?",
+        "esperado": {
+          "cociente": 11,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 11,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 23.6,
+        "respuesta_cruda": "Divido las decenas: 5 entre 5 cabe 1, escribo 1. Multiplico 1x5=5. Resto 5-5=0, resto parcial 0. Bajo el 8: junto 8. Divido 8 entre 5: cabe 1, escribo 1. Multiplico 1x5=5. Resto 8-5=3, resto 3. Cociente: 11. Respuesta: cociente 11, resto 3"
+      },
+      {
+        "n": 16,
+        "pregunta": "¿cuánto es 25/9 con resto?",
+        "esperado": {
+          "cociente": 2,
+          "resto": 7
+        },
+        "dijo": {
+          "cociente": 2,
+          "resto": 7
+        },
+        "bien": true,
+        "segundos": 24.7,
+        "respuesta_cruda": "Divido las decenas: 2 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 2-0=2, resto parcial 2. Bajo el 5: junto 25. Divido 25 entre 9: cabe 2, escribo 2. Multiplico 2x9=18. Resto 25-18=7, resto 7. Cociente: 2. Respuesta: cociente 2, resto 7"
+      },
+      {
+        "n": 17,
+        "pregunta": "¿cuánto es 37/4 con resto?",
+        "esperado": {
+          "cociente": 9,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 9,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 24.9,
+        "respuesta_cruda": "Divido las decenas: 3 entre 4 cabe 0, escribo 0. Multiplico 0x4=0. Resto 3-0=3, resto parcial 3. Bajo el 7: junto 37. Divido 37 entre 4: cabe 9, escribo 9. Multiplico 9x4=36. Resto 37-36=1, resto 1. Cociente: 9. Respuesta: cociente 9, resto 1"
+      },
+      {
+        "n": 18,
+        "pregunta": "¿cuánto es 42/8 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 23.8,
+        "respuesta_cruda": "Divido las decenas: 4 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 4-0=4, resto parcial 4. Bajo el 2: junto 42. Divido 42 entre 8: cabe 5, escribo 5. Multiplico 5x8=40. Resto 42-40=2, resto 2. Cociente: 5. Respuesta: cociente 5, resto 2"
+      },
+      {
+        "n": 19,
+        "pregunta": "¿cuánto es 30/8 con resto?",
+        "esperado": {
+          "cociente": 3,
+          "resto": 6
+        },
+        "dijo": {
+          "cociente": 3,
+          "resto": 6
+        },
+        "bien": true,
+        "segundos": 23.3,
+        "respuesta_cruda": "Divido las decenas: 3 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 3-0=3, resto parcial 3. Bajo el 0: junto 30. Divido 30 entre 8: cabe 3, escribo 3. Multiplico 3x8=24. Resto 30-24=6, resto 6. Cociente: 3. Respuesta: cociente 3, resto 6"
+      },
+      {
+        "n": 20,
+        "pregunta": "¿cuánto es 51/2 con resto?",
+        "esperado": {
+          "cociente": 25,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 25,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 24.9,
+        "respuesta_cruda": "Divido las decenas: 5 entre 2 cabe 2, escribo 2. Multiplico 2x2=4. Resto 5-4=1, resto parcial 1. Bajo el 1: junto 11. Divido 11 entre 2: cabe 5, escribo 5. Multiplico 5x2=10. Resto 11-10=1, resto 1. Cociente: 25. Respuesta: cociente 25, resto 1"
+      },
+      {
+        "n": 21,
+        "pregunta": "¿cuánto es 59/4 con resto?",
+        "esperado": {
+          "cociente": 14,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 14,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 25.3,
+        "respuesta_cruda": "Divido las decenas: 5 entre 4 cabe 1, escribo 1. Multiplico 1x4=4. Resto 5-4=1, resto parcial 1. Bajo el 9: junto 19. Divido 19 entre 4: cabe 4, escribo 4. Multiplico 4x4=16. Resto 19-16=3, resto 3. Cociente: 14. Respuesta: cociente 14, resto 3"
+      },
+      {
+        "n": 22,
+        "pregunta": "¿cuánto es 11/7 con resto?",
+        "esperado": {
+          "cociente": 1,
+          "resto": 4
+        },
+        "dijo": {
+          "cociente": 1,
+          "resto": 4
+        },
+        "bien": true,
+        "segundos": 24.3,
+        "respuesta_cruda": "Divido las decenas: 1 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 1-0=1, resto parcial 1. Bajo el 1: junto 11. Divido 11 entre 7: cabe 1, escribo 1. Multiplico 1x7=7. Resto 11-7=4, resto 4. Cociente: 1. Respuesta: cociente 1, resto 4"
+      },
+      {
+        "n": 23,
+        "pregunta": "¿cuánto es 37/3 con resto?",
+        "esperado": {
+          "cociente": 12,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 12,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 24.4,
+        "respuesta_cruda": "Divido las decenas: 3 entre 3 cabe 1, escribo 1. Multiplico 1x3=3. Resto 3-3=0, resto parcial 0. Bajo el 7: junto 7. Divido 7 entre 3: cabe 2, escribo 2. Multiplico 2x3=6. Resto 7-6=1, resto 1. Cociente: 12. Respuesta: cociente 12, resto 1"
+      },
+      {
+        "n": 24,
+        "pregunta": "¿cuánto es 71/2 con resto?",
+        "esperado": {
+          "cociente": 35,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 35,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 26.4,
+        "respuesta_cruda": "Divido las decenas: 7 entre 2 cabe 3, escribo 3. Multiplico 3x2=6. Resto 7-6=1, resto parcial 1. Bajo el 1: junto 11. Divido 11 entre 2: cabe 5, escribo 5. Multiplico 5x2=10. Resto 11-10=1, resto 1. Cociente: 35. Respuesta: cociente 35, resto 1"
+      },
+      {
+        "n": 25,
+        "pregunta": "¿cuánto es 51/8 con resto?",
+        "esperado": {
+          "cociente": 6,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 6,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 26.1,
+        "respuesta_cruda": "Divido las decenas: 5 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 5-0=5, resto parcial 5. Bajo el 1: junto 51. Divido 51 entre 8: cabe 6, escribo 6. Multiplico 6x8=48. Resto 51-48=3, resto 3. Cociente: 6. Respuesta: cociente 6, resto 3"
+      },
+      {
+        "n": 26,
+        "pregunta": "¿cuánto es 20/9 con resto?",
+        "esperado": {
+          "cociente": 2,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 2,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 25.4,
+        "respuesta_cruda": "Divido las decenas: 2 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 2-0=2, resto parcial 2. Bajo el 0: junto 20. Divido 20 entre 9: cabe 2, escribo 2. Multiplico 2x9=18. Resto 20-18=2, resto 2. Cociente: 2. Respuesta: cociente 2, resto 2"
+      },
+      {
+        "n": 27,
+        "pregunta": "¿cuánto es 30/4 con resto?",
+        "esperado": {
+          "cociente": 7,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 7,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 24.6,
+        "respuesta_cruda": "Divido las decenas: 3 entre 4 cabe 0, escribo 0. Multiplico 0x4=0. Resto 3-0=3, resto parcial 3. Bajo el 0: junto 30. Divido 30 entre 4: cabe 7, escribo 7. Multiplico 7x4=28. Resto 30-28=2, resto 2. Cociente: 7. Respuesta: cociente 7, resto 2"
+      },
+      {
+        "n": 28,
+        "pregunta": "¿cuánto es 46/4 con resto?",
+        "esperado": {
+          "cociente": 11,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 11,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 27.6,
+        "respuesta_cruda": "Divido las decenas: 4 entre 4 cabe 1, escribo 1. Multiplico 1x4=4. Resto 4-4=0, resto parcial 0. Bajo el 6: junto 6. Divido 6 entre 4: cabe 1, escribo 1. Multiplico 1x4=4. Resto 6-4=2, resto 2. Cociente: 11. Respuesta: cociente 11, resto 2"
+      },
+      {
+        "n": 29,
+        "pregunta": "¿cuánto es 94/9 con resto?",
+        "esperado": {
+          "cociente": 10,
+          "resto": 4
+        },
+        "dijo": {
+          "cociente": 10,
+          "resto": 4
+        },
+        "bien": true,
+        "segundos": 25.4,
+        "respuesta_cruda": "Divido las decenas: 9 entre 9 cabe 1, escribo 1. Multiplico 1x9=9. Resto 9-9=0, resto parcial 0. Bajo el 4: junto 4. Divido 4 entre 9: cabe 0, escribo 0. Multiplico 0x9=0. Resto 4-0=4, resto 4. Cociente: 10. Respuesta: cociente 10, resto 4"
+      },
+      {
+        "n": 30,
+        "pregunta": "¿cuánto es 43/8 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 28.2,
+        "respuesta_cruda": "Divido las decenas: 4 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 4-0=4, resto parcial 4. Bajo el 3: junto 43. Divido 43 entre 8: cabe 5, escribo 5. Multiplico 5x8=40. Resto 43-40=3, resto 3. Cociente: 5. Respuesta: cociente 5, resto 3"
+      },
+      {
+        "n": 31,
+        "pregunta": "¿cuánto es 63/4 con resto?",
+        "esperado": {
+          "cociente": 15,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 15,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 27.7,
+        "respuesta_cruda": "Divido las decenas: 6 entre 4 cabe 1, escribo 1. Multiplico 1x4=4. Resto 6-4=2, resto parcial 2. Bajo el 3: junto 23. Divido 23 entre 4: cabe 5, escribo 5. Multiplico 5x4=20. Resto 23-20=3, resto 3. Cociente: 15. Respuesta: cociente 15, resto 3"
+      },
+      {
+        "n": 32,
+        "pregunta": "¿cuánto es 13/7 con resto?",
+        "esperado": {
+          "cociente": 1,
+          "resto": 6
+        },
+        "dijo": {
+          "cociente": 1,
+          "resto": 6
+        },
+        "bien": true,
+        "segundos": 28.4,
+        "respuesta_cruda": "Divido las decenas: 1 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 1-0=1, resto parcial 1. Bajo el 3: junto 13. Divido 13 entre 7: cabe 1, escribo 1. Multiplico 1x7=7. Resto 13-7=6, resto 6. Cociente: 1. Respuesta: cociente 1, resto 6"
+      },
+      {
+        "n": 33,
+        "pregunta": "¿cuánto es 32/5 con resto?",
+        "esperado": {
+          "cociente": 6,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 6,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 26.8,
+        "respuesta_cruda": "Divido las decenas: 3 entre 5 cabe 0, escribo 0. Multiplico 0x5=0. Resto 3-0=3, resto parcial 3. Bajo el 2: junto 32. Divido 32 entre 5: cabe 6, escribo 6. Multiplico 6x5=30. Resto 32-30=2, resto 2. Cociente: 6. Respuesta: cociente 6, resto 2"
+      },
+      {
+        "n": 34,
+        "pregunta": "¿cuánto es 62/8 con resto?",
+        "esperado": {
+          "cociente": 7,
+          "resto": 6
+        },
+        "dijo": {
+          "cociente": 7,
+          "resto": 6
+        },
+        "bien": true,
+        "segundos": 26.4,
+        "respuesta_cruda": "Divido las decenas: 6 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 6-0=6, resto parcial 6. Bajo el 2: junto 62. Divido 62 entre 8: cabe 7, escribo 7. Multiplico 7x8=56. Resto 62-56=6, resto 6. Cociente: 7. Respuesta: cociente 7, resto 6"
+      },
+      {
+        "n": 35,
+        "pregunta": "¿cuánto es 34/5 con resto?",
+        "esperado": {
+          "cociente": 6,
+          "resto": 4
+        },
+        "dijo": {
+          "cociente": 6,
+          "resto": 4
+        },
+        "bien": true,
+        "segundos": 26.6,
+        "respuesta_cruda": "Divido las decenas: 3 entre 5 cabe 0, escribo 0. Multiplico 0x5=0. Resto 3-0=3, resto parcial 3. Bajo el 4: junto 34. Divido 34 entre 5: cabe 6, escribo 6. Multiplico 6x5=30. Resto 34-30=4, resto 4. Cociente: 6. Respuesta: cociente 6, resto 4"
+      },
+      {
+        "n": 36,
+        "pregunta": "¿cuánto es 27/5 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 27.0,
+        "respuesta_cruda": "Divido las decenas: 2 entre 5 cabe 0, escribo 0. Multiplico 0x5=0. Resto 2-0=2, resto parcial 2. Bajo el 7: junto 27. Divido 27 entre 5: cabe 5, escribo 5. Multiplico 5x5=25. Resto 27-25=2, resto 2. Cociente: 5. Respuesta: cociente 5, resto 2"
+      },
+      {
+        "n": 37,
+        "pregunta": "¿cuánto es 52/6 con resto?",
+        "esperado": {
+          "cociente": 8,
+          "resto": 4
+        },
+        "dijo": {
+          "cociente": 8,
+          "resto": 4
+        },
+        "bien": true,
+        "segundos": 27.4,
+        "respuesta_cruda": "Divido las decenas: 5 entre 6 cabe 0, escribo 0. Multiplico 0x6=0. Resto 5-0=5, resto parcial 5. Bajo el 2: junto 52. Divido 52 entre 6: cabe 8, escribo 8. Multiplico 8x6=48. Resto 52-48=4, resto 4. Cociente: 8. Respuesta: cociente 8, resto 4"
+      },
+      {
+        "n": 38,
+        "pregunta": "¿cuánto es 15/7 con resto?",
+        "esperado": {
+          "cociente": 2,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 2,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 26.4,
+        "respuesta_cruda": "Divido las decenas: 1 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 1-0=1, resto parcial 1. Bajo el 5: junto 15. Divido 15 entre 7: cabe 2, escribo 2. Multiplico 2x7=14. Resto 15-14=1, resto 1. Cociente: 2. Respuesta: cociente 2, resto 1"
+      },
+      {
+        "n": 39,
+        "pregunta": "¿cuánto es 76/3 con resto?",
+        "esperado": {
+          "cociente": 25,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 25,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 23.6,
+        "respuesta_cruda": "Divido las decenas: 7 entre 3 cabe 2, escribo 2. Multiplico 2x3=6. Resto 7-6=1, resto parcial 1. Bajo el 6: junto 16. Divido 16 entre 3: cabe 5, escribo 5. Multiplico 5x3=15. Resto 16-15=1, resto 1. Cociente: 25. Respuesta: cociente 25, resto 1"
+      },
+      {
+        "n": 40,
+        "pregunta": "¿cuánto es 29/7 con resto?",
+        "esperado": {
+          "cociente": 4,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 4,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 24.4,
+        "respuesta_cruda": "Divido las decenas: 2 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 2-0=2, resto parcial 2. Bajo el 9: junto 29. Divido 29 entre 7: cabe 4, escribo 4. Multiplico 4x7=28. Resto 29-28=1, resto 1. Cociente: 4. Respuesta: cociente 4, resto 1"
+      },
+      {
+        "n": 41,
+        "pregunta": "¿cuánto es 91/2 con resto?",
+        "esperado": {
+          "cociente": 45,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 45,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 26.5,
+        "respuesta_cruda": "Divido las decenas: 9 entre 2 cabe 4, escribo 4. Multiplico 4x2=8. Resto 9-8=1, resto parcial 1. Bajo el 1: junto 11. Divido 11 entre 2: cabe 5, escribo 5. Multiplico 5x2=10. Resto 11-10=1, resto 1. Cociente: 45. Respuesta: cociente 45, resto 1"
+      },
+      {
+        "n": 42,
+        "pregunta": "¿cuánto es 97/7 con resto?",
+        "esperado": {
+          "cociente": 13,
+          "resto": 6
+        },
+        "dijo": {
+          "cociente": 13,
+          "resto": 6
+        },
+        "bien": true,
+        "segundos": 28.0,
+        "respuesta_cruda": "Divido las decenas: 9 entre 7 cabe 1, escribo 1. Multiplico 1x7=7. Resto 9-7=2, resto parcial 2. Bajo el 7: junto 27. Divido 27 entre 7: cabe 3, escribo 3. Multiplico 3x7=21. Resto 27-21=6, resto 6. Cociente: 13. Respuesta: cociente 13, resto 6"
+      },
+      {
+        "n": 43,
+        "pregunta": "¿cuánto es 67/6 con resto?",
+        "esperado": {
+          "cociente": 11,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 11,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 27.4,
+        "respuesta_cruda": "Divido las decenas: 6 entre 6 cabe 1, escribo 1. Multiplico 1x6=6. Resto 6-6=0, resto parcial 0. Bajo el 7: junto 7. Divido 7 entre 6: cabe 1, escribo 1. Multiplico 1x6=6. Resto 7-6=1, resto 1. Cociente: 11. Respuesta: cociente 11, resto 1"
+      },
+      {
+        "n": 44,
+        "pregunta": "¿cuánto es 49/9 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 4
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 4
+        },
+        "bien": true,
+        "segundos": 28.3,
+        "respuesta_cruda": "Divido las decenas: 4 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 4-0=4, resto parcial 4. Bajo el 9: junto 49. Divido 49 entre 9: cabe 5, escribo 5. Multiplico 5x9=45. Resto 49-45=4, resto 4. Cociente: 5. Respuesta: cociente 5, resto 4"
+      },
+      {
+        "n": 45,
+        "pregunta": "¿cuánto es 13/5 con resto?",
+        "esperado": {
+          "cociente": 2,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 2,
+          "resto": 3
+        },
+        "bien": true,
+        "segundos": 25.2,
+        "respuesta_cruda": "Divido las decenas: 1 entre 5 cabe 0, escribo 0. Multiplico 0x5=0. Resto 1-0=1, resto parcial 1. Bajo el 3: junto 13. Divido 13 entre 5: cabe 2, escribo 2. Multiplico 2x5=10. Resto 13-10=3, resto 3. Cociente: 2. Respuesta: cociente 2, resto 3"
+      },
+      {
+        "n": 46,
+        "pregunta": "¿cuánto es 54/4 con resto?",
+        "esperado": {
+          "cociente": 13,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 13,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 28.4,
+        "respuesta_cruda": "Divido las decenas: 5 entre 4 cabe 1, escribo 1. Multiplico 1x4=4. Resto 5-4=1, resto parcial 1. Bajo el 4: junto 14. Divido 14 entre 4: cabe 3, escribo 3. Multiplico 3x4=12. Resto 14-12=2, resto 2. Cociente: 13. Respuesta: cociente 13, resto 2"
+      },
+      {
+        "n": 47,
+        "pregunta": "¿cuánto es 10/3 con resto?",
+        "esperado": {
+          "cociente": 3,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 3,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 24.7,
+        "respuesta_cruda": "Divido las decenas: 1 entre 3 cabe 0, escribo 0. Multiplico 0x3=0. Resto 1-0=1, resto parcial 1. Bajo el 0: junto 10. Divido 10 entre 3: cabe 3, escribo 3. Multiplico 3x3=9. Resto 10-9=1, resto 1. Cociente: 3. Respuesta: cociente 3, resto 1"
+      },
+      {
+        "n": 48,
+        "pregunta": "¿cuánto es 13/3 con resto?",
+        "esperado": {
+          "cociente": 4,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 4,
+          "resto": 1
+        },
+        "bien": true,
+        "segundos": 26.1,
+        "respuesta_cruda": "Divido las decenas: 1 entre 3 cabe 0, escribo 0. Multiplico 0x3=0. Resto 1-0=1, resto parcial 1. Bajo el 3: junto 13. Divido 13 entre 3: cabe 4, escribo 4. Multiplico 4x3=12. Resto 13-12=1, resto 1. Cociente: 4. Respuesta: cociente 4, resto 1"
+      },
+      {
+        "n": 49,
+        "pregunta": "¿cuánto es 87/5 con resto?",
+        "esperado": {
+          "cociente": 17,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 17,
+          "resto": 2
+        },
+        "bien": true,
+        "segundos": 22.3,
+        "respuesta_cruda": "Divido las decenas: 8 entre 5 cabe 1, escribo 1. Multiplico 1x5=5. Resto 8-5=3, resto parcial 3. Bajo el 7: junto 37. Divido 37 entre 5: cabe 7, escribo 7. Multiplico 7x5=35. Resto 37-35=2, resto 2. Cociente: 17. Respuesta: cociente 17, resto 2"
+      },
+      {
+        "n": 50,
+        "pregunta": "¿cuánto es 60/9 con resto?",
+        "esperado": {
+          "cociente": 6,
+          "resto": 6
+        },
+        "dijo": {
+          "cociente": 6,
+          "resto": 6
+        },
+        "bien": true,
+        "segundos": 24.7,
+        "respuesta_cruda": "Divido las decenas: 6 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 6-0=6, resto parcial 6. Bajo el 0: junto 60. Divido 60 entre 9: cabe 6, escribo 6. Multiplico 6x9=54. Resto 60-54=6, resto 6. Cociente: 6. Respuesta: cociente 6, resto 6"
+      }
+    ],
+    "silencios": 0
+  },
+  "tiempos_enrutador": {
+    "carga_base_s": 233.6,
+    "cambios": [
+      {
+        "a": "dividir_con_resto",
+        "s": 16.84
+      }
+    ]
+  },
+  "registro_adaptadores": {
+    "registrado": true,
+    "respaldo": "adaptadores.json.antes-dividir-con-resto",
+    "entrada": {
+      "aceptado": true,
+      "carpeta": "lora_dividir_con_resto",
+      "datos": "datos_entrenamiento_dividir_con_resto.jsonl",
+      "examen": {
+        "aciertos": 50,
+        "fecha": "2026-12-16",
+        "minimo": 45,
+        "total": 50
+      }
+    }
+  },
+  "practica": {
+    "tema": "dividir con resto",
+    "bien": 20,
+    "mal": 0,
+    "racha": 20,
+    "lecciones": 4,
+    "maestros": [
+      "maestro_local",
+      "maestro_local",
+      "maestro_local",
+      "maestro_local"
+    ],
+    "descartados_clave": 0,
+    "correctos": [
+      {
+        "pregunta": "¿cuánto es 39/6 con resto?",
+        "respuesta": "cociente 6, resto 3",
+        "pasos": [
+          "Divido las decenas: 3 entre 6 cabe 0, escribo 0.",
+          "Multiplico 0x6=0.",
+          "Resto 3-0=3, resto parcial 3.",
+          "Bajo el 9: junto 39.",
+          "Divido 39 entre 6: cabe 6, escribo 6.",
+          "Multiplico 6x6=36.",
+          "Resto 39-36=3, resto 3.",
+          "Cociente: 6."
+        ],
+        "tipo": "completo",
+        "a": 39,
+        "b": 6
+      },
+      {
+        "pregunta": "¿cuánto es 74/9 con resto?",
+        "respuesta": "cociente 8, resto 2",
+        "pasos": [
+          "Divido las decenas: 7 entre 9 cabe 0, escribo 0.",
+          "Multiplico 0x9=0.",
+          "Resto 7-0=7, resto parcial 7.",
+          "Bajo el 4: junto 74.",
+          "Divido 74 entre 9: cabe 8, escribo 8.",
+          "Multiplico 8x9=72.",
+          "Resto 74-72=2, resto 2.",
+          "Cociente: 8."
+        ],
+        "tipo": "completo",
+        "a": 74,
+        "b": 9
+      },
+      {
+        "pregunta": "¿cuánto es 67/8 con resto?",
+        "respuesta": "cociente 8, resto 3",
+        "pasos": [
+          "Divido las decenas: 6 entre 8 cabe 0, escribo 0.",
+          "Multiplico 0x8=0.",
+          "Resto 6-0=6, resto parcial 6.",
+          "Bajo el 7: junto 67.",
+          "Divido 67 entre 8: cabe 8, escribo 8.",
+          "Multiplico 8x8=64.",
+          "Resto 67-64=3, resto 3.",
+          "Cociente: 8."
+        ],
+        "tipo": "completo",
+        "a": 67,
+        "b": 8
+      },
+      {
+        "pregunta": "¿cuánto es 48/5 con resto?",
+        "respuesta": "cociente 9, resto 3",
+        "pasos": [
+          "Divido las decenas: 4 entre 5 cabe 0, escribo 0.",
+          "Multiplico 0x5=0.",
+          "Resto 4-0=4, resto parcial 4.",
+          "Bajo el 8: junto 48.",
+          "Divido 48 entre 5: cabe 9, escribo 9.",
+          "Multiplico 9x5=45.",
+          "Resto 48-45=3, resto 3.",
+          "Cociente: 9."
+        ],
+        "tipo": "completo",
+        "a": 48,
+        "b": 5
+      },
+      {
+        "pregunta": "¿cuánto es 58/8 con resto?",
+        "respuesta": "cociente 7, resto 2",
+        "pasos": [
+          "Divido las decenas: 5 entre 8 cabe 0, escribo 0.",
+          "Multiplico 0x8=0.",
+          "Resto 5-0=5, resto parcial 5.",
+          "Bajo el 8: junto 58.",
+          "Divido 58 entre 8: cabe 7, escribo 7.",
+          "Multiplico 7x8=56.",
+          "Resto 58-56=2, resto 2.",
+          "Cociente: 7."
+        ],
+        "tipo": "completo",
+        "a": 58,
+        "b": 8
+      },
+      {
+        "pregunta": "¿cuánto es 97/5 con resto?",
+        "respuesta": "cociente 19, resto 2",
+        "pasos": [
+          "Divido las decenas: 9 entre 5 cabe 1, escribo 1.",
+          "Multiplico 1x5=5.",
+          "Resto 9-5=4, resto parcial 4.",
+          "Bajo el 7: junto 47.",
+          "Divido 47 entre 5: cabe 9, escribo 9.",
+          "Multiplico 9x5=45.",
+          "Resto 47-45=2, resto 2.",
+          "Cociente: 19."
+        ],
+        "tipo": "completo",
+        "a": 97,
+        "b": 5
+      },
+      {
+        "pregunta": "¿cuánto es 17/9 con resto?",
+        "respuesta": "cociente 1, resto 8",
+        "pasos": [
+          "Divido las decenas: 1 entre 9 cabe 0, escribo 0.",
+          "Multiplico 0x9=0.",
+          "Resto 1-0=1, resto parcial 1.",
+          "Bajo el 7: junto 17.",
+          "Divido 17 entre 9: cabe 1, escribo 1.",
+          "Multiplico 1x9=9.",
+          "Resto 17-9=8, resto 8.",
+          "Cociente: 1."
+        ],
+        "tipo": "completo",
+        "a": 17,
+        "b": 9
+      },
+      {
+        "pregunta": "¿cuánto es 66/7 con resto?",
+        "respuesta": "cociente 9, resto 3",
+        "pasos": [
+          "Divido las decenas: 6 entre 7 cabe 0, escribo 0.",
+          "Multiplico 0x7=0.",
+          "Resto 6-0=6, resto parcial 6.",
+          "Bajo el 6: junto 66.",
+          "Divido 66 entre 7: cabe 9, escribo 9.",
+          "Multiplico 9x7=63.",
+          "Resto 66-63=3, resto 3.",
+          "Cociente: 9."
+        ],
+        "tipo": "completo",
+        "a": 66,
+        "b": 7
+      },
+      {
+        "pregunta": "¿cuánto es 74/3 con resto?",
+        "respuesta": "cociente 24, resto 2",
+        "pasos": [
+          "Divido las decenas: 7 entre 3 cabe 2, escribo 2.",
+          "Multiplico 2x3=6.",
+          "Resto 7-6=1, resto parcial 1.",
+          "Bajo el 4: junto 14.",
+          "Divido 14 entre 3: cabe 4, escribo 4.",
+          "Multiplico 4x3=12.",
+          "Resto 14-12=2, resto 2.",
+          "Cociente: 24."
+        ],
+        "tipo": "completo",
+        "a": 74,
+        "b": 3
+      },
+      {
+        "pregunta": "¿cuánto es 69/6 con resto?",
+        "respuesta": "cociente 11, resto 3",
+        "pasos": [
+          "Divido las decenas: 6 entre 6 cabe 1, escribo 1.",
+          "Multiplico 1x6=6.",
+          "Resto 6-6=0, resto parcial 0.",
+          "Bajo el 9: junto 9.",
+          "Divido 9 entre 6: cabe 1, escribo 1.",
+          "Multiplico 1x6=6.",
+          "Resto 9-6=3, resto 3.",
+          "Cociente: 11."
+        ],
+        "tipo": "completo",
+        "a": 69,
+        "b": 6
+      },
+      {
+        "pregunta": "¿cuánto es 38/9 con resto?",
+        "respuesta": "cociente 4, resto 2",
+        "pasos": [
+          "Divido las decenas: 3 entre 9 cabe 0, escribo 0.",
+          "Multiplico 0x9=0.",
+          "Resto 3-0=3, resto parcial 3.",
+          "Bajo el 8: junto 38.",
+          "Divido 38 entre 9: cabe 4, escribo 4.",
+          "Multiplico 4x9=36.",
+          "Resto 38-36=2, resto 2.",
+          "Cociente: 4."
+        ],
+        "tipo": "completo",
+        "a": 38,
+        "b": 9
+      },
+      {
+        "pregunta": "¿cuánto es 50/7 con resto?",
+        "respuesta": "cociente 7, resto 1",
+        "pasos": [
+          "Divido las decenas: 5 entre 7 cabe 0, escribo 0.",
+          "Multiplico 0x7=0.",
+          "Resto 5-0=5, resto parcial 5.",
+          "Bajo el 0: junto 50.",
+          "Divido 50 entre 7: cabe 7, escribo 7.",
+          "Multiplico 7x7=49.",
+          "Resto 50-49=1, resto 1.",
+          "Cociente: 7."
+        ],
+        "tipo": "completo",
+        "a": 50,
+        "b": 7
+      },
+      {
+        "pregunta": "¿cuánto es 37/8 con resto?",
+        "respuesta": "cociente 4, resto 5",
+        "pasos": [
+          "Divido las decenas: 3 entre 8 cabe 0, escribo 0.",
+          "Multiplico 0x8=0.",
+          "Resto 3-0=3, resto parcial 3.",
+          "Bajo el 7: junto 37.",
+          "Divido 37 entre 8: cabe 4, escribo 4.",
+          "Multiplico 4x8=32.",
+          "Resto 37-32=5, resto 5.",
+          "Cociente: 4."
+        ],
+        "tipo": "completo",
+        "a": 37,
+        "b": 8
+      },
+      {
+        "pregunta": "¿cuánto es 35/3 con resto?",
+        "respuesta": "cociente 11, resto 2",
+        "pasos": [
+          "Divido las decenas: 3 entre 3 cabe 1, escribo 1.",
+          "Multiplico 1x3=3.",
+          "Resto 3-3=0, resto parcial 0.",
+          "Bajo el 5: junto 5.",
+          "Divido 5 entre 3: cabe 1, escribo 1.",
+          "Multiplico 1x3=3.",
+          "Resto 5-3=2, resto 2.",
+          "Cociente: 11."
+        ],
+        "tipo": "completo",
+        "a": 35,
+        "b": 3
+      },
+      {
+        "pregunta": "¿cuánto es 86/7 con resto?",
+        "respuesta": "cociente 12, resto 2",
+        "pasos": [
+          "Divido las decenas: 8 entre 7 cabe 1, escribo 1.",
+          "Multiplico 1x7=7.",
+          "Resto 8-7=1, resto parcial 1.",
+          "Bajo el 6: junto 16.",
+          "Divido 16 entre 7: cabe 2, escribo 2.",
+          "Multiplico 2x7=14.",
+          "Resto 16-14=2, resto 2.",
+          "Cociente: 12."
+        ],
+        "tipo": "completo",
+        "a": 86,
+        "b": 7
+      },
+      {
+        "pregunta": "¿cuánto es 44/6 con resto?",
+        "respuesta": "cociente 7, resto 2",
+        "pasos": [
+          "Divido las decenas: 4 entre 6 cabe 0, escribo 0.",
+          "Multiplico 0x6=0.",
+          "Resto 4-0=4, resto parcial 4.",
+          "Bajo el 4: junto 44.",
+          "Divido 44 entre 6: cabe 7, escribo 7.",
+          "Multiplico 7x6=42.",
+          "Resto 44-42=2, resto 2.",
+          "Cociente: 7."
+        ],
+        "tipo": "completo",
+        "a": 44,
+        "b": 6
+      },
+      {
+        "pregunta": "¿cuánto es 78/9 con resto?",
+        "respuesta": "cociente 8, resto 6",
+        "pasos": [
+          "Divido las decenas: 7 entre 9 cabe 0, escribo 0.",
+          "Multiplico 0x9=0.",
+          "Resto 7-0=7, resto parcial 7.",
+          "Bajo el 8: junto 78.",
+          "Divido 78 entre 9: cabe 8, escribo 8.",
+          "Multiplico 8x9=72.",
+          "Resto 78-72=6, resto 6.",
+          "Cociente: 8."
+        ],
+        "tipo": "completo",
+        "a": 78,
+        "b": 9
+      },
+      {
+        "pregunta": "¿cuánto es 42/4 con resto?",
+        "respuesta": "cociente 10, resto 2",
+        "pasos": [
+          "Divido las decenas: 4 entre 4 cabe 1, escribo 1.",
+          "Multiplico 1x4=4.",
+          "Resto 4-4=0, resto parcial 0.",
+          "Bajo el 2: junto 2.",
+          "Divido 2 entre 4: cabe 0, escribo 0.",
+          "Multiplico 0x4=0.",
+          "Resto 2-0=2, resto 2.",
+          "Cociente: 10."
+        ],
+        "tipo": "completo",
+        "a": 42,
+        "b": 4
+      },
+      {
+        "pregunta": "¿cuánto es 48/9 con resto?",
+        "respuesta": "cociente 5, resto 3",
+        "pasos": [
+          "Divido las decenas: 4 entre 9 cabe 0, escribo 0.",
+          "Multiplico 0x9=0.",
+          "Resto 4-0=4, resto parcial 4.",
+          "Bajo el 8: junto 48.",
+          "Divido 48 entre 9: cabe 5, escribo 5.",
+          "Multiplico 5x9=45.",
+          "Resto 48-45=3, resto 3.",
+          "Cociente: 5."
+        ],
+        "tipo": "completo",
+        "a": 48,
+        "b": 9
+      },
+      {
+        "pregunta": "¿cuánto es 74/6 con resto?",
+        "respuesta": "cociente 12, resto 2",
+        "pasos": [
+          "Divido las decenas: 7 entre 6 cabe 1, escribo 1.",
+          "Multiplico 1x6=6.",
+          "Resto 7-6=1, resto parcial 1.",
+          "Bajo el 4: junto 14.",
+          "Divido 14 entre 6: cabe 2, escribo 2.",
+          "Multiplico 2x6=12.",
+          "Resto 14-12=2, resto 2.",
+          "Cociente: 12."
+        ],
+        "tipo": "completo",
+        "a": 74,
+        "b": 6
+      }
+    ],
+    "detalle_practica": [
+      {
+        "pregunta": "¿cuánto es 39/6 con resto?",
+        "esperado": {
+          "cociente": 6,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 6,
+          "resto": 3
+        },
+        "bien": true,
+        "racha_despues": 1,
+        "respuesta_cruda": "Divido las decenas: 3 entre 6 cabe 0, escribo 0. Multiplico 0x6=0. Resto 3-0=3, resto parcial 3. Bajo el 9: junto 39. Divido 39 entre 6: cabe 6, escribo 6. Multiplico 6x6=36. Resto 39-36=3, resto 3. Cociente: 6. Respuesta: cociente 6, resto 3"
+      },
+      {
+        "pregunta": "¿cuánto es 74/9 con resto?",
+        "esperado": {
+          "cociente": 8,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 8,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 2,
+        "respuesta_cruda": "Divido las decenas: 7 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 7-0=7, resto parcial 7. Bajo el 4: junto 74. Divido 74 entre 9: cabe 8, escribo 8. Multiplico 8x9=72. Resto 74-72=2, resto 2. Cociente: 8. Respuesta: cociente 8, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 67/8 con resto?",
+        "esperado": {
+          "cociente": 8,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 8,
+          "resto": 3
+        },
+        "bien": true,
+        "racha_despues": 3,
+        "respuesta_cruda": "Divido las decenas: 6 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 6-0=6, resto parcial 6. Bajo el 7: junto 67. Divido 67 entre 8: cabe 8, escribo 8. Multiplico 8x8=64. Resto 67-64=3, resto 3. Cociente: 8. Respuesta: cociente 8, resto 3"
+      },
+      {
+        "pregunta": "¿cuánto es 48/5 con resto?",
+        "esperado": {
+          "cociente": 9,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 9,
+          "resto": 3
+        },
+        "bien": true,
+        "racha_despues": 4,
+        "respuesta_cruda": "Divido las decenas: 4 entre 5 cabe 0, escribo 0. Multiplico 0x5=0. Resto 4-0=4, resto parcial 4. Bajo el 8: junto 48. Divido 48 entre 5: cabe 9, escribo 9. Multiplico 9x5=45. Resto 48-45=3, resto 3. Cociente: 9. Respuesta: cociente 9, resto 3"
+      },
+      {
+        "pregunta": "¿cuánto es 58/8 con resto?",
+        "esperado": {
+          "cociente": 7,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 7,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 5,
+        "respuesta_cruda": "Divido las decenas: 5 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 5-0=5, resto parcial 5. Bajo el 8: junto 58. Divido 58 entre 8: cabe 7, escribo 7. Multiplico 7x8=56. Resto 58-56=2, resto 2. Cociente: 7. Respuesta: cociente 7, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 97/5 con resto?",
+        "esperado": {
+          "cociente": 19,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 19,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 6,
+        "respuesta_cruda": "Divido las decenas: 9 entre 5 cabe 1, escribo 1. Multiplico 1x5=5. Resto 9-5=4, resto parcial 4. Bajo el 7: junto 47. Divido 47 entre 5: cabe 9, escribo 9. Multiplico 9x5=45. Resto 47-45=2, resto 2. Cociente: 19. Respuesta: cociente 19, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 17/9 con resto?",
+        "esperado": {
+          "cociente": 1,
+          "resto": 8
+        },
+        "dijo": {
+          "cociente": 1,
+          "resto": 8
+        },
+        "bien": true,
+        "racha_despues": 7,
+        "respuesta_cruda": "Divido las decenas: 1 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 1-0=1, resto parcial 1. Bajo el 7: junto 17. Divido 17 entre 9: cabe 1, escribo 1. Multiplico 1x9=9. Resto 17-9=8, resto 8. Cociente: 1. Respuesta: cociente 1, resto 8"
+      },
+      {
+        "pregunta": "¿cuánto es 66/7 con resto?",
+        "esperado": {
+          "cociente": 9,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 9,
+          "resto": 3
+        },
+        "bien": true,
+        "racha_despues": 8,
+        "respuesta_cruda": "Divido las decenas: 6 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 6-0=6, resto parcial 6. Bajo el 6: junto 66. Divido 66 entre 7: cabe 9, escribo 9. Multiplico 9x7=63. Resto 66-63=3, resto 3. Cociente: 9. Respuesta: cociente 9, resto 3"
+      },
+      {
+        "pregunta": "¿cuánto es 74/3 con resto?",
+        "esperado": {
+          "cociente": 24,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 24,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 9,
+        "respuesta_cruda": "Divido las decenas: 7 entre 3 cabe 2, escribo 2. Multiplico 2x3=6. Resto 7-6=1, resto parcial 1. Bajo el 4: junto 14. Divido 14 entre 3: cabe 4, escribo 4. Multiplico 4x3=12. Resto 14-12=2, resto 2. Cociente: 24. Respuesta: cociente 24, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 69/6 con resto?",
+        "esperado": {
+          "cociente": 11,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 11,
+          "resto": 3
+        },
+        "bien": true,
+        "racha_despues": 10,
+        "respuesta_cruda": "Divido las decenas: 6 entre 6 cabe 1, escribo 1. Multiplico 1x6=6. Resto 6-6=0, resto parcial 0. Bajo el 9: junto 9. Divido 9 entre 6: cabe 1, escribo 1. Multiplico 1x6=6. Resto 9-6=3, resto 3. Cociente: 11. Respuesta: cociente 11, resto 3"
+      },
+      {
+        "pregunta": "¿cuánto es 38/9 con resto?",
+        "esperado": {
+          "cociente": 4,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 4,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 11,
+        "respuesta_cruda": "Divido las decenas: 3 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 3-0=3, resto parcial 3. Bajo el 8: junto 38. Divido 38 entre 9: cabe 4, escribo 4. Multiplico 4x9=36. Resto 38-36=2, resto 2. Cociente: 4. Respuesta: cociente 4, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 50/7 con resto?",
+        "esperado": {
+          "cociente": 7,
+          "resto": 1
+        },
+        "dijo": {
+          "cociente": 7,
+          "resto": 1
+        },
+        "bien": true,
+        "racha_despues": 12,
+        "respuesta_cruda": "Divido las decenas: 5 entre 7 cabe 0, escribo 0. Multiplico 0x7=0. Resto 5-0=5, resto parcial 5. Bajo el 0: junto 50. Divido 50 entre 7: cabe 7, escribo 7. Multiplico 7x7=49. Resto 50-49=1, resto 1. Cociente: 7. Respuesta: cociente 7, resto 1"
+      },
+      {
+        "pregunta": "¿cuánto es 37/8 con resto?",
+        "esperado": {
+          "cociente": 4,
+          "resto": 5
+        },
+        "dijo": {
+          "cociente": 4,
+          "resto": 5
+        },
+        "bien": true,
+        "racha_despues": 13,
+        "respuesta_cruda": "Divido las decenas: 3 entre 8 cabe 0, escribo 0. Multiplico 0x8=0. Resto 3-0=3, resto parcial 3. Bajo el 7: junto 37. Divido 37 entre 8: cabe 4, escribo 4. Multiplico 4x8=32. Resto 37-32=5, resto 5. Cociente: 4. Respuesta: cociente 4, resto 5"
+      },
+      {
+        "pregunta": "¿cuánto es 35/3 con resto?",
+        "esperado": {
+          "cociente": 11,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 11,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 14,
+        "respuesta_cruda": "Divido las decenas: 3 entre 3 cabe 1, escribo 1. Multiplico 1x3=3. Resto 3-3=0, resto parcial 0. Bajo el 5: junto 5. Divido 5 entre 3: cabe 1, escribo 1. Multiplico 1x3=3. Resto 5-3=2, resto 2. Cociente: 11. Respuesta: cociente 11, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 86/7 con resto?",
+        "esperado": {
+          "cociente": 12,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 12,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 15,
+        "respuesta_cruda": "Divido las decenas: 8 entre 7 cabe 1, escribo 1. Multiplico 1x7=7. Resto 8-7=1, resto parcial 1. Bajo el 6: junto 16. Divido 16 entre 7: cabe 2, escribo 2. Multiplico 2x7=14. Resto 16-14=2, resto 2. Cociente: 12. Respuesta: cociente 12, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 44/6 con resto?",
+        "esperado": {
+          "cociente": 7,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 7,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 16,
+        "respuesta_cruda": "Divido las decenas: 4 entre 6 cabe 0, escribo 0. Multiplico 0x6=0. Resto 4-0=4, resto parcial 4. Bajo el 4: junto 44. Divido 44 entre 6: cabe 7, escribo 7. Multiplico 7x6=42. Resto 44-42=2, resto 2. Cociente: 7. Respuesta: cociente 7, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 78/9 con resto?",
+        "esperado": {
+          "cociente": 8,
+          "resto": 6
+        },
+        "dijo": {
+          "cociente": 8,
+          "resto": 6
+        },
+        "bien": true,
+        "racha_despues": 17,
+        "respuesta_cruda": "Divido las decenas: 7 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 7-0=7, resto parcial 7. Bajo el 8: junto 78. Divido 78 entre 9: cabe 8, escribo 8. Multiplico 8x9=72. Resto 78-72=6, resto 6. Cociente: 8. Respuesta: cociente 8, resto 6"
+      },
+      {
+        "pregunta": "¿cuánto es 42/4 con resto?",
+        "esperado": {
+          "cociente": 10,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 10,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 18,
+        "respuesta_cruda": "Divido las decenas: 4 entre 4 cabe 1, escribo 1. Multiplico 1x4=4. Resto 4-4=0, resto parcial 0. Bajo el 2: junto 2. Divido 2 entre 4: cabe 0, escribo 0. Multiplico 0x4=0. Resto 2-0=2, resto 2. Cociente: 10. Respuesta: cociente 10, resto 2"
+      },
+      {
+        "pregunta": "¿cuánto es 48/9 con resto?",
+        "esperado": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "dijo": {
+          "cociente": 5,
+          "resto": 3
+        },
+        "bien": true,
+        "racha_despues": 19,
+        "respuesta_cruda": "Divido las decenas: 4 entre 9 cabe 0, escribo 0. Multiplico 0x9=0. Resto 4-0=4, resto parcial 4. Bajo el 8: junto 48. Divido 48 entre 9: cabe 5, escribo 5. Multiplico 5x9=45. Resto 48-45=3, resto 3. Cociente: 5. Respuesta: cociente 5, resto 3"
+      },
+      {
+        "pregunta": "¿cuánto es 74/6 con resto?",
+        "esperado": {
+          "cociente": 12,
+          "resto": 2
+        },
+        "dijo": {
+          "cociente": 12,
+          "resto": 2
+        },
+        "bien": true,
+        "racha_despues": 20,
+        "respuesta_cruda": "Divido las decenas: 7 entre 6 cabe 1, escribo 1. Multiplico 1x6=6. Resto 7-6=1, resto parcial 1. Bajo el 4: junto 14. Divido 14 entre 6: cabe 2, escribo 2. Multiplico 2x6=12. Resto 14-12=2, resto 2. Cociente: 12. Respuesta: cociente 12, resto 2"
+      }
+    ],
+    "notas": [
+      "Sin llave de Gemini en la ventana SSH; el vigilante de mamá solo conoce ley de los signos, así que las lecciones son de Python con clave verificada.",
+      "Sin llave de Gemini en la ventana SSH; el vigilante de mamá solo conoce ley de los signos, así que las lecciones son de Python con clave verificada.",
+      "Sin llave de Gemini en la ventana SSH; el vigilante de mamá solo conoce ley de los signos, así que las lecciones son de Python con clave verificada.",
+      "Sin llave de Gemini en la ventana SSH; el vigilante de mamá solo conoce ley de los signos, así que las lecciones son de Python con clave verificada."
+    ],
+    "modelo_practica": "enrutado:dividir_con_resto",
+    "dormido": true,
+    "reglas_nuevas": 0,
+    "pendientes": 0,
+    "certificado": {
+      "tema": "dividir con resto",
+      "aciertos": 20,
+      "total": 20,
+      "minimo": 20,
+      "fecha": "2026-12-16T12:49:57",
+      "examinador": "autoaprendizaje (clave de Python)",
+      "maestro": "Rubén",
+      "texto": "El bebé IA aprobó dividir con resto: 20/20, mínimo 20."
+    },
+    "segundos": 522.1,
+    "lecciones_fuente": "Python con clave verificada (maestro_local); sin llave de Gemini en la ventana SSH y sin usar el vigilante de mamá, que solo conoce ley de los signos."
+  },
+  "certificado": {
+    "tema": "dividir con resto",
+    "aciertos": 20,
+    "total": 20,
+    "minimo": 20,
+    "fecha": "2026-12-16T12:49:57",
+    "examinador": "autoaprendizaje (clave de Python)",
+    "maestro": "Rubén",
+    "texto": "El bebé IA aprobó dividir con resto: 20/20, mínimo 20."
+  },
+  "rutas_agente": {
+    "conversacional": {
+      "pregunta": "Hola, ¿cómo te llamas?",
+      "respuesta": "Yo me llamo Estrella. Soy un bebé IA que está aprendiendo mucho contigo, papá Rubén. ¡Gracias por preguntar!"
+    },
+    "aritmetica": {
+      "pregunta": "¿Cuánto es 2804-332?",
+      "respuesta": "Son 2472.",
+      "esperado": "Son 2472.",
+      "bien": true
+    },
+    "nota": "Verificado desde WSL apuntando el cliente Ollama a la URL ya configurada en aprender_nuevo.py; el primer intento falló por usar localhost de WSL."
+  }
+}

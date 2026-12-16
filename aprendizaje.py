@@ -90,6 +90,55 @@ LORA_CONFIG = {
 }
 
 
+def pasos_dividir_con_resto(a: int, b: int) -> list:
+    """División larga de dos cifras entre una, con estado visible.
+
+    Se divide primero la columna de las decenas y luego el número
+    que se forma al bajar las unidades. Cada paso deja escrito el
+    dígito del cociente, el producto, la resta y el resto parcial.
+    El cierre separa cociente y resto sin ambigüedad.
+    """
+    if not (10 <= a <= 99 and 2 <= b <= 9):
+        raise ValueError("dividir_con_resto usa dividendo 10..99 y divisor 2..9")
+    cociente, resto = divmod(a, b)
+    decenas, unidades = divmod(a, 10)
+    digito_decenas = decenas // b
+    producto_decenas = digito_decenas * b
+    resto_parcial = decenas - producto_decenas
+    junto = resto_parcial * 10 + unidades
+    digito_unidades = junto // b
+    producto_unidades = digito_unidades * b
+    return [
+        (f"Divido las decenas: {decenas} entre {b} cabe "
+         f"{digito_decenas}, escribo {digito_decenas}."),
+        f"Multiplico {digito_decenas}x{b}={producto_decenas}.",
+        (f"Resto {decenas}-{producto_decenas}={resto_parcial}, "
+         f"resto parcial {resto_parcial}."),
+        f"Bajo el {unidades}: junto {junto}.",
+        (f"Divido {junto} entre {b}: cabe {digito_unidades}, "
+         f"escribo {digito_unidades}."),
+        f"Multiplico {digito_unidades}x{b}={producto_unidades}.",
+        f"Resto {junto}-{producto_unidades}={resto}, resto {resto}.",
+        f"Cociente: {cociente}.",
+    ]
+
+
+def extraer_cociente_resto(texto: str):
+    """Extrae (cociente, resto) del cierre explícito, o None.
+
+    Solo acepta la forma «cociente N, resto R» (con o sin dos puntos
+    tras cada etiqueta). No adivina desde los dos últimos números:
+    en división, confundir cociente y resto sería calificar mal.
+    """
+    coincidencias = re.findall(
+        r"cociente\s*:?\s*(\d+)\s*,\s*resto\s*:?\s*(\d+)",
+        str(texto), flags=re.IGNORECASE)
+    if not coincidencias:
+        return None
+    cociente, resto = coincidencias[-1]
+    return int(cociente), int(resto)
+
+
 def _numeros_vistos(carpeta: Path) -> set:
     """Números que el bebé ya vio en sus episodios: el examen
     y los datos de entrenamiento nunca los repiten."""
@@ -124,10 +173,21 @@ def generar_ejercicios(tema: str, n: int = EXAMEN_N,
     ejercicios = []
     intentos = 0
     pares_entrenados = (_pares_entrenados(tema)
-                        if tema == "multiplicar" else set())
+                        if tema in ("multiplicar", "dividir_con_resto")
+                        else set())
     while len(ejercicios) < n and intentos < n * 50:
         intentos += 1
-        if tema == "multiplicar":
+        if tema == "dividir_con_resto":
+            # División larga: dividendo de 2 cifras, divisor de
+            # una, sin división exacta. La clave es la pareja
+            # (cociente, resto), no un solo número.
+            a = rnd.randint(10, 99)
+            b = rnd.randint(2, 9)
+            cociente, resto = divmod(a, b)
+            if resto == 0:
+                continue
+            esperado = (cociente, resto)
+        elif tema == "multiplicar":
             # Multiplicar por columnas: a y b de 2 cifras,
             # clave = a*b. Igual que los datos de
             # generar_datos_multiplicar.py (semilla 7).
@@ -170,7 +230,9 @@ def generar_ejercicios(tema: str, n: int = EXAMEN_N,
             a = rnd.randint(1, 999)
             b = rnd.randint(1, 999)
             esperado = a + b
-        if tema == "multiplicar":
+        if tema in ("multiplicar", "dividir_con_resto"):
+            # La ceguera es por pareja: los divisores 2..9 y casi
+            # todos los dividendos ya aparecieron en otros temas.
             if (a, b) in pares_entrenados:
                 continue
             if (a, b) in {(x, y) for x, y, _ in ejercicios}:
@@ -206,16 +268,28 @@ def generar_datos_entrenamiento(tema: str, n: int = 100,
         "Suma o resta por columnas, con llevada o prestada.",
         "El resultado es la suma o la resta.",
     ]
-    operador = ("x" if "multiplicar" in tema else
+    operador = ("/" if tema == "dividir_con_resto" else
+                "x" if "multiplicar" in tema else
                 "-" if "resta" in tema else "+")
     datos = []
     for a, b, esperado in ejercicios:
+        if tema == "dividir_con_resto":
+            instruccion = ("Eres un bebé IA que está aprendiendo "
+                           "a dividir con resto. No adivines.")
+            pregunta = f"¿cuánto es {a}/{b} con resto?"
+            procedimiento = pasos_dividir_con_resto(a, b)
+            respuesta = f"cociente {esperado[0]}, resto {esperado[1]}"
+        else:
+            instruccion = ("Eres un bebé IA que está aprendiendo "
+                           "a sumar y restar. No adivines.")
+            pregunta = f"¿cuánto es {a}{operador}{b}?"
+            procedimiento = pasos
+            respuesta = str(esperado)
         datos.append({
-            "instruccion": ("Eres un bebé IA que está aprendiendo "
-                            "a sumar y restar. No adivines."),
-            "pregunta": f"¿cuánto es {a}{operador}{b}?",
-            "procedimiento": pasos,
-            "respuesta": str(esperado),
+            "instruccion": instruccion,
+            "pregunta": pregunta,
+            "procedimiento": procedimiento,
+            "respuesta": respuesta,
         })
     archivo = base / f"datos_entrenamiento_{tema}.jsonl"
     with archivo.open("w", encoding="utf-8") as f:
@@ -301,7 +375,7 @@ def _numeros_entrenados(tema: str, base: Path) -> set:
         except Exception:
             continue
         for token in str(dato.get("pregunta", "")).replace(
-                "-", " ").replace("+", " ").split():
+                "-", " ").replace("+", " ").replace("/", " ").split():
             if token.strip(".,;:()").isdigit():
                 numeros.add(int(token.strip(".,;:()")))
     return numeros
@@ -323,7 +397,8 @@ def _pares_entrenados(tema: str, base: Path = None) -> set:
             dato = json.loads(linea)
         except Exception:
             continue
-        m = re.search(r"(\d+)x(\d+)", str(dato.get("pregunta", "")))
+        m = re.search(r"(\d+)(?:x|/)(\d+)",
+                      str(dato.get("pregunta", "")))
         if m:
             pares.add((int(m.group(1)), int(m.group(2))))
     return pares
@@ -344,7 +419,12 @@ def examen_ciego(tema: str, carpeta: Path = None,
     examen nunca repite lo entrenado.
     """
     base = Path(carpeta) if carpeta else CARPETA
-    vistos = _numeros_vistos(base) | _numeros_entrenados(tema, base)
+    if tema == "dividir_con_resto":
+        # No se excluyen números sueltos (el divisor solo puede ser
+        # 2..9); generar_ejercicios excluye las parejas entrenadas.
+        vistos = set()
+    else:
+        vistos = _numeros_vistos(base) | _numeros_entrenados(tema, base)
     ejercicios = generar_ejercicios(tema, n=EXAMEN_N,
                                     numeros_vistos=vistos,
                                     semilla=SEMILLA_EXAMEN)
@@ -374,22 +454,41 @@ def examen_ciego(tema: str, carpeta: Path = None,
     def _pregunta_signos(a: int, b: int) -> str:
         op = "+" if b >= 0 else "-"
         return f"¿cuánto es {a}{op}{abs(b)}?"
-    operador = ("x" if "multiplicar" in tema else
+    operador = ("/" if tema == "dividir_con_resto" else
+                "x" if "multiplicar" in tema else
                 "-" if "resta" in tema else "+")
     for a, b, esperado in ejercicios:
-        pregunta = (_pregunta_signos(a, b) if tema == "signos"
-                    else f"¿cuánto es {a}{operador}{b}?")
+        if tema == "signos":
+            pregunta = _pregunta_signos(a, b)
+        elif tema == "dividir_con_resto":
+            pregunta = f"¿cuánto es {a}/{b} con resto?"
+        else:
+            pregunta = f"¿cuánto es {a}{operador}{b}?"
         texto = responder(pregunta)
-        numeros = re.findall(r"-?\d+", str(texto))
-        resultado = int(numeros[-1]) if numeros else None
+        if tema == "dividir_con_resto":
+            resultado = extraer_cociente_resto(texto)
+        else:
+            numeros = re.findall(r"-?\d+", str(texto))
+            resultado = int(numeros[-1]) if numeros else None
         if resultado == esperado:
             aciertos += 1
         else:
-            fallos.append({"ejercicio": (_pregunta_signos(a, b)
-                                     if tema == "signos" else
-                                     f"{a}{operador}{b}"),
-                           "esperado": esperado,
-                           "dijo": resultado})
+            if tema == "dividir_con_resto":
+                ejercicio_txt = f"{a}/{b} con resto"
+                esperado_json = {"cociente": esperado[0],
+                                 "resto": esperado[1]}
+                dijo_json = ({"cociente": resultado[0],
+                              "resto": resultado[1]}
+                             if resultado is not None else None)
+            else:
+                ejercicio_txt = (_pregunta_signos(a, b)
+                                 if tema == "signos" else
+                                 f"{a}{operador}{b}")
+                esperado_json = esperado
+                dijo_json = resultado
+            fallos.append({"ejercicio": ejercicio_txt,
+                           "esperado": esperado_json,
+                           "dijo": dijo_json})
     return {"tema": tema, "total": len(ejercicios),
             "aciertos": aciertos, "minimo": EXAMEN_MINIMO,
             "pasa": aciertos >= EXAMEN_MINIMO,
@@ -495,6 +594,24 @@ def _prueba() -> None:
         assert all(a + b == esperado for a, b, esperado in ejercicios)
         assert all(587965482 not in (a, b) for a, b, _ in ejercicios)
         print("  OK: 50 ejercicios nuevos, con clave, sin repetir lo visto.")
+
+        # 1b. División con resto: clave por pareja y cierre explícito.
+        ejercicios_resto = generar_ejercicios(
+            "dividir_con_resto", n=50, semilla=SEMILLA_EXAMEN)
+        assert len(ejercicios_resto) == 50
+        assert all(divmod(a, b) == esperado and esperado[1] != 0
+                   for a, b, esperado in ejercicios_resto)
+        assert extraer_cociente_resto(
+            "pasos... Respuesta: cociente 17, resto 2") == (17, 2)
+        assert extraer_cociente_resto("Respuesta: 17, 2") is None
+        def _divide(pregunta: str) -> str:
+            aa, bb = [int(x) for x in re.findall(r"\d+", pregunta)]
+            qq, rr = divmod(aa, bb)
+            return f"Respuesta: cociente {qq}, resto {rr}"
+        examen_resto = examen_ciego(
+            "dividir_con_resto", carpeta=base, responder=_divide)
+        assert examen_resto["aciertos"] == 50, examen_resto
+        print("  OK: división con resto califica cociente y resto.")
 
         # 2. Datos de entrenamiento: se preparan, no se entrena.
         datos = generar_datos_entrenamiento("suma", n=20, carpeta=base)

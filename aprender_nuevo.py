@@ -69,7 +69,10 @@ N_DATOS = 100
 SEMILLA_DATOS = 7
 SEMILLA_EXAMEN = 12345
 
-from aprendizaje import EXAMEN_MINIMO, EXAMEN_N  # noqa: E402
+from aprendizaje import (  # noqa: E402
+    EXAMEN_MINIMO, EXAMEN_N, _pares_entrenados,
+    extraer_cociente_resto, generar_ejercicios,
+    pasos_dividir_con_resto)
 import comunicacion  # noqa: E402
 import cuaderno  # noqa: E402
 import memoria  # noqa: E402
@@ -104,32 +107,35 @@ def _ultimo_numero(texto: str):
 # ----------------------------------------------------------------------
 # Familia "dividir con resto": el primer tema que el bebé aprende solo.
 # Dividendo de 10 a 99, divisor de 2 a 9, y la división NO es exacta:
-# siempre sobra algo. Dos preguntas de un solo número (para que la
-# práctica de aprender_solo las pueda corregir), y una tercera forma
-# completa para los datos de entrenamiento.
+# siempre sobra algo. La pregunta es completa y la respuesta separa
+# cociente y resto: «Respuesta: cociente N, resto R». Calificar solo
+# el último número confundiría el resto con el resultado completo.
 # ----------------------------------------------------------------------
 
 EXPLICACION_RESTO = (
-    "Para dividir con resto: busca cuántas veces cabe el divisor en el "
-    "dividendo, sin pasarte. Multiplica ese cociente por el divisor y "
-    "réstalo del dividendo: lo que sobra es el resto, y siempre es menor "
-    "que el divisor. Ejemplo: 17 entre 5 cabe 3 veces (3x5=15), "
-    "17-15=2, sobra 2."
+    "Para dividir con resto por columnas: divide primero las decenas, "
+    "escribe ese dígito del cociente, multiplica, resta y deja el "
+    "resto parcial; baja las unidades, forma el número junto y repite. "
+    "Al final separa cociente y resto. Ejemplo: 87 entre 5 da "
+    "cociente 17, resto 2."
 )
 
 PROCEDIMIENTO_RESTO_GENERICO = [
-    "Busca cuántas veces cabe el divisor en el dividendo, sin pasarte.",
-    "Multiplica ese cociente por el divisor.",
-    "Resta ese producto del dividendo: lo que sobra es el resto.",
-    "El resto siempre es menor que el divisor.",
+    "Divide las decenas y escribe el primer dígito del cociente.",
+    "Multiplica, resta y deja escrito el resto parcial.",
+    "Baja las unidades y forma el número junto.",
+    "Divide ese número, multiplica y resta: queda el resto.",
+    "Cierra separando cociente y resto.",
 ]
+
+# Parejas ya usadas en la práctica de este proceso. Se inicializa con
+# las entrenadas y las del examen ciego: practicar no repite ninguna.
+_PARES_PRACTICA_RESTO = set()
 
 
 def pasos_resto(a: int, b: int) -> list:
     """Los pasos reales de a/b con resto, con Python. Nada inventado."""
-    q, r = a // b, a % b
-    return [f"{b} cabe {q} veces en {a}: {q}x{b}={q * b}.",
-            f"{a}-{q * b}={r}, sobra {r}."]
+    return pasos_dividir_con_resto(a, b)
 
 
 def _ejercicio_resto(rng, usados: set) -> dict:
@@ -140,16 +146,12 @@ def _ejercicio_resto(rng, usados: set) -> dict:
         q, r = a // b, a % b
         if r == 0 or q < 1:
             continue
-        tipo = rng.choice(["cabe", "sobra"])
-        if (a, b, tipo) in usados:
+        tipo = "completo"
+        if (a, b) in usados or (a, b, tipo) in usados:
             continue
-        usados.add((a, b, tipo))
-        if tipo == "cabe":
-            pregunta = f"¿cuántas veces cabe {b} en {a}?"
-            respuesta = q
-        else:
-            pregunta = f"¿cuánto sobra al dividir {a} entre {b}?"
-            respuesta = r
+        usados.add((a, b))
+        pregunta = f"¿cuánto es {a}/{b} con resto?"
+        respuesta = f"cociente {q}, resto {r}"
         return {"pregunta": pregunta, "respuesta": respuesta,
                 "pasos": pasos_resto(a, b), "tipo": tipo,
                 "a": a, "b": b}
@@ -185,6 +187,9 @@ def _verificar_resto(ejercicio: dict) -> bool:
     if tipo == "sobra":
         return resp == r
     if isinstance(resp, str):
+        pareja = extraer_cociente_resto(resp)
+        if pareja is not None:
+            return pareja == (q, r)
         m = re.fullmatch(r"\s*(\d+)\s*resto\s*(\d+)\s*", resp)
         return bool(m) and int(m.group(1)) == q and int(m.group(2)) == r
     return False
@@ -199,8 +204,15 @@ def leccion_local(tema: str) -> dict:
     temas, la lección solo puede venir de Gemini o de mamá.
     """
     rng = random.Random()
-    usados = set()
-    ejercicios = [_ejercicio_resto(rng, usados) for _ in range(5)]
+    if not _PARES_PRACTICA_RESTO:
+        _PARES_PRACTICA_RESTO.update(
+            _pares_entrenados("dividir_con_resto", CARPETA))
+        _PARES_PRACTICA_RESTO.update(
+            (a, b) for a, b, _ in generar_ejercicios(
+                "dividir_con_resto", n=EXAMEN_N,
+                semilla=SEMILLA_EXAMEN))
+    ejercicios = [_ejercicio_resto(rng, _PARES_PRACTICA_RESTO)
+                  for _ in range(5)]
     return {"tema": tema, "explicacion": EXPLICACION_RESTO,
             "ejercicios": ejercicios, "maestra": "maestro_local"}
 
@@ -215,13 +227,12 @@ def _pedir_leccion_gemini_resto(tema: str) -> dict:
         "Eres la maestra de un bebé IA que aprende a dividir con resto. "
         "Devuelve SOLO un JSON válido, sin texto fuera, con esta forma: "
         '{"tema": "dividir con resto", "explicacion": "una frase corta", '
-        '"ejercicios": [{"pregunta": "¿cuántas veces cabe 5 en 17?", '
-        '"respuesta": 3, "tipo": "cabe"}, {"pregunta": "¿cuánto sobra al '
-        'dividir 17 entre 5?", "respuesta": 2, "tipo": "sobra"}]}. '
-        "Dame 5 ejercicios: mezcla preguntas de cuántas veces cabe el "
-        "divisor en el dividendo y de cuánto sobra. Usa dividendo de 10 "
-        "a 99 y divisor de 2 a 9, y que la división NO sea exacta: "
-        "siempre tiene que sobrar algo. La respuesta es un solo número."
+        '"ejercicios": [{"pregunta": "¿cuánto es 87/5 con resto?", '
+        '"respuesta": "cociente 17, resto 2", "tipo": "completo"}]}. '
+        "Dame 5 ejercicios completos de división larga. Usa dividendo "
+        "de 10 a 99 y divisor de 2 a 9, y que la división NO sea exacta: "
+        "siempre tiene que sobrar algo. La respuesta separa cociente y "
+        "resto, en la forma cociente N, resto R."
     )
     resultado = comunicacion.preguntar_a_gemini(pregunta)
     if "error" in resultado:
@@ -311,16 +322,18 @@ def responder_ollama_http(pregunta: str, tema: str, pista: str = "",
     if pista:
         texto = f"{pista}\nAhora hazlo tú: {texto}"
     regla = ""
+    cierre = "Responde SOLO con el número resultado, sin texto."
     if _familia_de(tema) == "dividir_con_resto":
-        regla = ("Regla: para dividir con resto, busca cuántas veces cabe "
-                 "el divisor en el dividendo sin pasarte; multiplica y "
-                 "resta; lo que sobra es el resto, menor que el divisor. ")
+        regla = ("Regla: divide por columnas, primero las decenas y "
+                 "luego el número que se forma al bajar las unidades; "
+                 "deja el resto parcial escrito en cada paso. ")
+        cierre = ("Cierra con Respuesta: cociente N, resto R, "
+                  "separando cociente y resto.")
     cuerpo = json.dumps({
         "model": modelo,
         "messages": [
             {"role": "system", "content":
-             f"Eres un bebé IA aprendiendo a {tema}. {regla}Responde SOLO "
-             f"con el número resultado, sin texto."},
+             f"Eres un bebé IA aprendiendo a {tema}. {regla}{cierre}"},
             {"role": "user", "content": texto}],
         "think": False, "options": {"temperature": 0},
         "stream": False}).encode("utf-8")
@@ -344,13 +357,16 @@ def sondear(tema: str = "dividir con resto", n: int = 20,
     for ejercicio in ejercicios:
         texto = responder_ollama_http(ejercicio["pregunta"], tema,
                                       modelo=modelo)
-        respuesta = _ultimo_numero(texto)
-        if respuesta == ejercicio["respuesta"]:
+        respuesta = extraer_cociente_resto(texto)
+        esperado = extraer_cociente_resto(ejercicio["respuesta"])
+        if respuesta == esperado:
             bien += 1
         else:
             fallos.append({"ejercicio": ejercicio["pregunta"],
                            "esperado": ejercicio["respuesta"],
-                           "dijo": respuesta})
+                           "dijo": (f"cociente {respuesta[0]}, "
+                                    f"resto {respuesta[1]}"
+                                    if respuesta else None)})
     return {"tema": tema, "total": n, "bien": bien, "fallos": fallos}
 
 
@@ -391,6 +407,7 @@ def practicar(tema: str, meta: int = META, responder=None,
             p, tema, pista, modelo=modelo)
     bien = mal = racha = lecciones = 0
     correctos = []
+    detalle_practica = []
     repaso = []
     descartados_clave = 0
     maestros = []
@@ -416,7 +433,16 @@ def practicar(tema: str, meta: int = META, responder=None,
             if racha >= meta:
                 break
             pregunta = ejercicio["pregunta"]
-            clave = int(ejercicio["respuesta"])
+            es_resto = _familia_de(tema) == "dividir_con_resto"
+            if es_resto:
+                clave = extraer_cociente_resto(ejercicio["respuesta"])
+                if clave is None:
+                    raise ValueError(
+                        f"Clave de resto sin pareja: {ejercicio!r}")
+                clave_texto = f"cociente {clave[0]}, resto {clave[1]}"
+            else:
+                clave = int(ejercicio["respuesta"])
+                clave_texto = str(clave)
             pista = ejercicio.get("pista", "")
             # Cuaderno de pasos: un cuaderno por pregunta, con los
             # pasos ya comprobados por Python, no por el modelo.
@@ -426,41 +452,63 @@ def practicar(tema: str, meta: int = META, responder=None,
                 if valor is not None:
                     cuaderno.anotar_paso(paso, valor)
             texto = responder(pregunta, pista)
-            respuesta = _ultimo_numero(texto)
-            if respuesta == clave:
+            respuesta = (extraer_cociente_resto(texto) if es_resto
+                         else _ultimo_numero(texto))
+            respuesta_texto = (
+                f"cociente {respuesta[0]}, resto {respuesta[1]}"
+                if es_resto and respuesta is not None else respuesta)
+            acierto = respuesta == clave
+            if acierto:
                 bien += 1
                 racha += 1
                 correctos.append(ejercicio)
-                cuaderno.cerrar_cuaderno(clave)
+                cuaderno.cerrar_cuaderno(clave_texto if es_resto else clave)
             else:
                 mal += 1
                 racha = 0
                 pasos = ejercicio.get("pasos")
                 que_enseno = (
-                    f"Me equivoqué: dije {respuesta}, era {clave}. "
-                    f"Los pasos correctos son {', '.join(pasos)}."
+                    f"Me equivoqué: dije {respuesta_texto}, era "
+                    f"{clave_texto}. Los pasos correctos son "
+                    f"{', '.join(pasos)}."
                     if pasos else
-                    f"Me equivoqué: dije {respuesta}, era {clave}, "
-                    f"tengo que repasar.")
+                    f"Me equivoqué: dije {respuesta_texto}, era "
+                    f"{clave_texto}, tengo que repasar.")
                 ejercicio_repaso = dict(ejercicio)
                 ejercicio_repaso["pista"] = (
-                    f"La vez pasada en este ejercicio dijiste {respuesta} "
-                    f"y era {clave}. {que_enseno} Hazlo paso a paso, sin "
+                    f"La vez pasada en este ejercicio dijiste "
+                    f"{respuesta_texto} y era {clave_texto}. "
+                    f"{que_enseno} Hazlo paso a paso, sin "
                     f"saltarte ningún paso.")
                 repaso.append(ejercicio_repaso)
                 memoria.guardar_episodio({
                     "objetivo": f"aprender a {tema}",
                     "pregunta": pregunta,
-                    "resultado": respuesta,
-                    "juicio_del_bebe": f"Dije {respuesta}, era {clave}.",
-                    "verificacion": f"confirmado: clave: {clave}",
+                    "resultado": respuesta_texto,
+                    "juicio_del_bebe": (
+                        f"Dije {respuesta_texto}, era {clave_texto}."),
+                    "verificacion": f"confirmado: clave: {clave_texto}",
                     "que_enseno": que_enseno,
                 })
-                cuaderno.cerrar_cuaderno(clave)
+                cuaderno.cerrar_cuaderno(clave_texto if es_resto else clave)
+            detalle_practica.append({
+                "pregunta": pregunta,
+                "esperado": ({"cociente": clave[0], "resto": clave[1]}
+                             if es_resto else clave),
+                "dijo": ({"cociente": respuesta[0],
+                          "resto": respuesta[1]}
+                         if es_resto and respuesta is not None
+                         else respuesta),
+                "bien": acierto,
+                "racha_despues": racha,
+                "respuesta_cruda": texto,
+            })
     resultado = {"tema": tema, "bien": bien, "mal": mal, "racha": racha,
                  "lecciones": lecciones, "maestros": maestros,
                  "descartados_clave": descartados_clave,
-                 "correctos": correctos, "notas": notas,
+                 "correctos": correctos,
+                 "detalle_practica": detalle_practica,
+                 "notas": notas,
                  "modelo_practica": modelo}
     if racha >= meta:
         sueno = consolidar(modo="a_dormir", carpeta=CARPETA)
@@ -505,7 +553,7 @@ def _fila_resto(a: int, b: int, tipo: str) -> dict:
         respuesta = str(r)
     else:
         pregunta = f"¿cuánto es {a}/{b} con resto?"
-        respuesta = f"{q} resto {r}"
+        respuesta = f"cociente {q}, resto {r}"
     return {"instruccion": ("Eres un bebé IA que está aprendiendo a "
                             "dividir con resto. No adivines."),
             "pregunta": pregunta, "procedimiento": pasos_resto(a, b),
@@ -526,7 +574,7 @@ def verificar_fila_resto(fila: dict):
     if r == 0 or q < 1:
         return None
     esperado = {"cabe": str(q), "sobra": str(r),
-                "completo": f"{q} resto {r}"}[tipo]
+                "completo": f"cociente {q}, resto {r}"}[tipo]
     if str(fila.get("respuesta", "")).strip() != esperado:
         return None
     if fila.get("procedimiento") != pasos_resto(a, b):
@@ -553,7 +601,7 @@ def generar_datos_resto(semilla_filas=None, n: int = N_DATOS,
             descartadas += 1
             continue
         a, b, tipo = partes
-        if (a, b, tipo) in usados:
+        if tipo != "completo" or (a, b) in usados:
             descartadas += 1
             continue
         fila = verificar_fila_resto({
@@ -563,7 +611,7 @@ def generar_datos_resto(semilla_filas=None, n: int = N_DATOS,
         if fila is None:
             descartadas += 1
             continue
-        usados.add((a, b, tipo))
+        usados.add((a, b))
         filas.append(fila)
     intentos = 0
     while len(filas) < n and intentos < n * 200:
@@ -573,11 +621,10 @@ def generar_datos_resto(semilla_filas=None, n: int = N_DATOS,
         q, r = a // b, a % b
         if r == 0 or q < 1:
             continue
-        tipo = ["cabe", "sobra", "completo"][len(filas) % 3]
-        if (a, b, tipo) in usados:
+        if (a, b) in usados:
             continue
-        usados.add((a, b, tipo))
-        filas.append(_fila_resto(a, b, tipo))
+        usados.add((a, b))
+        filas.append(_fila_resto(a, b, "completo"))
     if len(filas) < n:
         raise ValueError(f"Solo salieron {len(filas)} filas.")
     return {"filas": filas, "total": len(filas),
@@ -603,13 +650,16 @@ def examen_resto(n: int = EXAMEN_N, semilla: int = SEMILLA_EXAMEN,
     fallos = []
     for ejercicio in ejercicios:
         texto = responder(ejercicio["pregunta"])
-        resultado = _ultimo_numero(texto)
-        if resultado == ejercicio["respuesta"]:
+        resultado = extraer_cociente_resto(texto)
+        esperado = extraer_cociente_resto(ejercicio["respuesta"])
+        if resultado == esperado:
             aciertos += 1
         else:
             fallos.append({"ejercicio": ejercicio["pregunta"],
                            "esperado": ejercicio["respuesta"],
-                           "dijo": resultado})
+                           "dijo": (f"cociente {resultado[0]}, "
+                                    f"resto {resultado[1]}"
+                                    if resultado else None)})
     return {"tema": "dividir con resto", "total": len(ejercicios),
             "aciertos": aciertos, "minimo": EXAMEN_MINIMO,
             "pasa": aciertos >= EXAMEN_MINIMO,
@@ -822,10 +872,10 @@ def _prueba() -> None:
                  "respuesta": 2}) is True
             assert _verificar_resto(
                 {"pregunta": "¿cuánto es 17/5 con resto?",
-                 "respuesta": "3 resto 2"}) is True
+                 "respuesta": "cociente 3, resto 2"}) is True
             assert _verificar_resto(
                 {"pregunta": "¿cuánto es 17/5 con resto?",
-                 "respuesta": "3 resto 3"}) is False
+                 "respuesta": "cociente 3, resto 3"}) is False
             # Una fila con el procedimiento mal no pasa.
             assert verificar_fila_resto({
                 "pregunta": "¿cuántas veces cabe 5 en 17?",
@@ -852,8 +902,8 @@ def _prueba() -> None:
                 q, r = a // b, a % b
                 if (a, b, tipo) not in fallos:
                     fallos.add((a, b, tipo))
-                    return str(q + 1 if tipo == "cabe" else r + 1)
-                return str(q if tipo == "cabe" else r)
+                    return f"Respuesta: cociente {q + 1}, resto {r}"
+                return f"Respuesta: cociente {q}, resto {r}"
 
             practica = practicar("dividir con resto", meta=4,
                                  responder=responder_falso)

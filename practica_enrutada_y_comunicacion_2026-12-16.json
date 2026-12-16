@@ -1,0 +1,543 @@
+{
+  "fecha_inicio": "2026-12-16T09:37:35",
+  "comunicacion": {
+    "fusionado_directo": [
+      {
+        "pregunta": "Hola",
+        "respuesta": "",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 1,
+        "segundos": 17.2
+      },
+      {
+        "pregunta": "¿Cómo te llamas?",
+        "respuesta": "",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 1,
+        "segundos": 0.4
+      },
+      {
+        "pregunta": "¿Qué es un perro?",
+        "respuesta": "",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 1,
+        "segundos": 0.5
+      },
+      {
+        "pregunta": "¿De qué color es el cielo?",
+        "respuesta": "",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 1,
+        "segundos": 0.4
+      },
+      {
+        "pregunta": "¿Cuánto es 427+751?",
+        "respuesta": "",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 1,
+        "segundos": 0.5
+      }
+    ],
+    "base_directo": [
+      {
+        "pregunta": "Hola",
+        "respuesta": "¡Hola! ¿En qué puedo ayudarte hoy?",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 11,
+        "segundos": 18.8
+      },
+      {
+        "pregunta": "¿Cómo te llamas?",
+        "respuesta": "Me llamo Qwen3.5. ¿En qué puedo ayudarte hoy?",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 17,
+        "segundos": 0.6
+      },
+      {
+        "pregunta": "¿Qué es un perro?",
+        "respuesta": "Un **perro** (*Canis lupus familiaris*) es un mamífero carnívoro de la familia Canidae, que se ha domesticado a lo largo de miles de años por el ser humano. Es considerado uno de los animales más exitosos en la historia de la evolución debido a su alta capacidad de adaptación y su relación simbiótica con las personas.\n\nAquí tienes sus características principales:\n\n*   **Origen**: Se cree que todos los perros descienden del lobo gris (*Canis lupus*), aunque el proceso de domesticación fue gradual y complejo, ocurriendo probablemente hace entre 15.000 y 40.000 años en Asia o Europa.\n*   **Diversidad**: A diferencia de otras especies domésticas que suelen tener pocas variedades físicas, los perros son extremadamente diversos. Existen más de **340 razas** reconocidas por la FCI (Federación Cinológica Internacional), con tamaños que van desde el Chihuahua (unos 2-3 kg) hasta el Gran Danés o el Mastín (más de 80 kg).\n*   **Inteligencia y Socialidad**: Los perros son animales altamente sociales e inteligentes. Tienen una capacidad excepcional para aprender comandos, entender lenguaje corporal y comunicarse con humanos a través de señales no verbales. Su cerebro muestra una estructura similar a la de los primates en cuanto a áreas relacionadas con el reconocimiento facial y las emociones.\n*   **Función**: Históricamente, han sido compañeros, guardias, caza, trabajo agrícola y asistencia (guías para ciegos o detección de drogas). Hoy en día, su rol principal es el de compañía emocional y actividad física para sus dueños.\n\nEn resumen, el perro no es solo un animal de granja o de caza; es una **especie doméstica única** que ha evolucionado junto con la humanidad, formando parte integral de las sociedades humanas desde hace milenios.",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 415,
+        "segundos": 9.3
+      },
+      {
+        "pregunta": "¿De qué color es el cielo?",
+        "respuesta": "El color del cielo depende principalmente de la hora del día y las condiciones atmosféricas:\n\n*   **Durante el día:** El cielo aparece generalmente de **azul**. Esto se debe a un fenómeno llamado *dispersión de Rayleigh*: las moléculas de aire dispersan más las longitudes de onda cortas (el azul y el violeta) que las demás, haciendo que el azul sea el color dominante que llega a nuestros ojos.\n*   **Al atardecer o amanecer:** El cielo suele tomar tonos **naranjas, rosados o rojizos**. En este momento, la luz del sol viaja por una distancia mayor en la atmósfera, dispersando más el azul y permitiendo que lleguen a nuestros ojos las longitudes de onda más largas (rojo y naranja).\n*   **De noche:** El cielo se ve **negro** o muy oscuro. Sin embargo, si hay estrellas o la Luna, podemos percibir diferentes tonos grises o blancos dependiendo de la luz reflejada.\n\nEn resumen, el color clásico asociado al cielo es el **azul**, pero este cambia dinámicamente según la posición del Sol y la presencia de nubes o polvo en la atmósfera.",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 262,
+        "segundos": 6.1
+      },
+      {
+        "pregunta": "¿Cuánto es 427+751?",
+        "respuesta": "Para calcular la suma de **427** y **751**, podemos sumar los números columna por columna:\n\n*   Primero, sumamos las unidades: $7 + 1 = 8$.\n*   Luego, sumamos las decenas: $2 + 5 = 7$.\n*   Finalmente, sumamos las centenas: $4 + 7 = 11$.\n\nAl combinar estos resultados, obtenemos **1178**.",
+        "pensamiento": "",
+        "done_reason": "stop",
+        "eval_count": 99,
+        "segundos": 2.4
+      }
+    ],
+    "agente_herramientas": [
+      {
+        "pregunta": "¿Cuánto es 2804-332?",
+        "respuesta": "Son 2472.",
+        "segundos": 20.2
+      },
+      {
+        "pregunta": "¿Qué es un perro?",
+        "respuesta": "",
+        "segundos": 0.9
+      }
+    ],
+    "adaptador_resta_fuera_de_tema": [
+      {
+        "pregunta": "¿Qué es un perro?",
+        "respuesta_cruda": "123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100101102103104105106107108109110111112113114115116117118119120121",
+        "segundos": 136.7,
+        "prompt": "Responde solo con el número, sin palabras.\n¿Qué es un perro?"
+      },
+      {
+        "pregunta": "¿Cómo te llamas?",
+        "respuesta_cruda": "100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100100",
+        "segundos": 130.4,
+        "prompt": "Responde solo con el número, sin palabras.\n¿Cómo te llamas?"
+      }
+    ]
+  },
+  "practica": {
+    "tema": "resta",
+    "bien": 20,
+    "mal": 0,
+    "racha": 20,
+    "lecciones": 4,
+    "maestros": [
+      "maestro_local_python",
+      "maestro_local_python",
+      "maestro_local_python",
+      "maestro_local_python"
+    ],
+    "descartados_clave": 0,
+    "correctos": [
+      {
+        "pregunta": "2050-481",
+        "respuesta": 1569,
+        "pasos": [
+          "Resto las unidades: las unidades son 0, no alcanza para 1, pido prestada: 10-1=9, escribo 9.",
+          "Resto las decenas: las decenas quedaron en 4 por la prestada, no alcanza para 8, pido prestada: 14-8=6, escribo 6.",
+          "Resto las centenas: las centenas son 0 y ya prestaron 1, pido prestada: 9-4=5, escribo 5.",
+          "Resto las millares: las millares quedaron en 1 por la prestada, 1-0=1, escribo 1. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "7398-318",
+        "respuesta": 7080,
+        "pasos": [
+          "Resto las unidades: las unidades son 8, 8-8=0, escribo 0. No pido prestada.",
+          "Resto las decenas: las decenas son 9, 9-1=8, escribo 8. No pido prestada.",
+          "Resto las centenas: las centenas son 3, 3-3=0, escribo 0. No pido prestada.",
+          "Resto las millares: las millares son 7, 7-0=7, escribo 7. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "4294-663",
+        "respuesta": 3631,
+        "pasos": [
+          "Resto las unidades: las unidades son 4, 4-3=1, escribo 1. No pido prestada.",
+          "Resto las decenas: las decenas son 9, 9-6=3, escribo 3. No pido prestada.",
+          "Resto las centenas: las centenas son 2, no alcanza para 6, pido prestada: 12-6=6, escribo 6.",
+          "Resto las millares: las millares quedaron en 3 por la prestada, 3-0=3, escribo 3. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "7808-380",
+        "respuesta": 7428,
+        "pasos": [
+          "Resto las unidades: las unidades son 8, 8-0=8, escribo 8. No pido prestada.",
+          "Resto las decenas: las decenas son 0, no alcanza para 8, pido prestada: 10-8=2, escribo 2.",
+          "Resto las centenas: las centenas quedaron en 7 por la prestada, 7-3=4, escribo 4. No pido prestada.",
+          "Resto las millares: las millares son 7, 7-0=7, escribo 7. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "3781-895",
+        "respuesta": 2886,
+        "pasos": [
+          "Resto las unidades: las unidades son 1, no alcanza para 5, pido prestada: 11-5=6, escribo 6.",
+          "Resto las decenas: las decenas quedaron en 7 por la prestada, no alcanza para 9, pido prestada: 17-9=8, escribo 8.",
+          "Resto las centenas: las centenas quedaron en 6 por la prestada, no alcanza para 8, pido prestada: 16-8=8, escribo 8.",
+          "Resto las millares: las millares quedaron en 2 por la prestada, 2-0=2, escribo 2. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "5990-460",
+        "respuesta": 5530,
+        "pasos": [
+          "Resto las unidades: las unidades son 0, 0-0=0, escribo 0. No pido prestada.",
+          "Resto las decenas: las decenas son 9, 9-6=3, escribo 3. No pido prestada.",
+          "Resto las centenas: las centenas son 9, 9-4=5, escribo 5. No pido prestada.",
+          "Resto las millares: las millares son 5, 5-0=5, escribo 5. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "9322-693",
+        "respuesta": 8629,
+        "pasos": [
+          "Resto las unidades: las unidades son 2, no alcanza para 3, pido prestada: 12-3=9, escribo 9.",
+          "Resto las decenas: las decenas quedaron en 1 por la prestada, no alcanza para 9, pido prestada: 11-9=2, escribo 2.",
+          "Resto las centenas: las centenas quedaron en 2 por la prestada, no alcanza para 6, pido prestada: 12-6=6, escribo 6.",
+          "Resto las millares: las millares quedaron en 8 por la prestada, 8-0=8, escribo 8. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "2722-470",
+        "respuesta": 2252,
+        "pasos": [
+          "Resto las unidades: las unidades son 2, 2-0=2, escribo 2. No pido prestada.",
+          "Resto las decenas: las decenas son 2, no alcanza para 7, pido prestada: 12-7=5, escribo 5.",
+          "Resto las centenas: las centenas quedaron en 6 por la prestada, 6-4=2, escribo 2. No pido prestada.",
+          "Resto las millares: las millares son 2, 2-0=2, escribo 2. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "6073-584",
+        "respuesta": 5489,
+        "pasos": [
+          "Resto las unidades: las unidades son 3, no alcanza para 4, pido prestada: 13-4=9, escribo 9.",
+          "Resto las decenas: las decenas quedaron en 6 por la prestada, no alcanza para 8, pido prestada: 16-8=8, escribo 8.",
+          "Resto las centenas: las centenas son 0 y ya prestaron 1, pido prestada: 9-5=4, escribo 4.",
+          "Resto las millares: las millares quedaron en 5 por la prestada, 5-0=5, escribo 5. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "5677-626",
+        "respuesta": 5051,
+        "pasos": [
+          "Resto las unidades: las unidades son 7, 7-6=1, escribo 1. No pido prestada.",
+          "Resto las decenas: las decenas son 7, 7-2=5, escribo 5. No pido prestada.",
+          "Resto las centenas: las centenas son 6, 6-6=0, escribo 0. No pido prestada.",
+          "Resto las millares: las millares son 5, 5-0=5, escribo 5. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "4217-149",
+        "respuesta": 4068,
+        "pasos": [
+          "Resto las unidades: las unidades son 7, no alcanza para 9, pido prestada: 17-9=8, escribo 8.",
+          "Resto las decenas: las decenas quedaron en 0 por la prestada, no alcanza para 4, pido prestada: 10-4=6, escribo 6.",
+          "Resto las centenas: las centenas quedaron en 1 por la prestada, 1-1=0, escribo 0. No pido prestada.",
+          "Resto las millares: las millares son 4, 4-0=4, escribo 4. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "9536-983",
+        "respuesta": 8553,
+        "pasos": [
+          "Resto las unidades: las unidades son 6, 6-3=3, escribo 3. No pido prestada.",
+          "Resto las decenas: las decenas son 3, no alcanza para 8, pido prestada: 13-8=5, escribo 5.",
+          "Resto las centenas: las centenas quedaron en 4 por la prestada, no alcanza para 9, pido prestada: 14-9=5, escribo 5.",
+          "Resto las millares: las millares quedaron en 8 por la prestada, 8-0=8, escribo 8. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "1225-832",
+        "respuesta": 393,
+        "pasos": [
+          "Resto las unidades: las unidades son 5, 5-2=3, escribo 3. No pido prestada.",
+          "Resto las decenas: las decenas son 2, no alcanza para 3, pido prestada: 12-3=9, escribo 9.",
+          "Resto las centenas: las centenas quedaron en 1 por la prestada, no alcanza para 8, pido prestada: 11-8=3, escribo 3.",
+          "Resto las millares: las millares quedaron en 0 por la prestada, 0-0=0, escribo 0. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "6706-654",
+        "respuesta": 6052,
+        "pasos": [
+          "Resto las unidades: las unidades son 6, 6-4=2, escribo 2. No pido prestada.",
+          "Resto las decenas: las decenas son 0, no alcanza para 5, pido prestada: 10-5=5, escribo 5.",
+          "Resto las centenas: las centenas quedaron en 6 por la prestada, 6-6=0, escribo 0. No pido prestada.",
+          "Resto las millares: las millares son 6, 6-0=6, escribo 6. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "2805-471",
+        "respuesta": 2334,
+        "pasos": [
+          "Resto las unidades: las unidades son 5, 5-1=4, escribo 4. No pido prestada.",
+          "Resto las decenas: las decenas son 0, no alcanza para 7, pido prestada: 10-7=3, escribo 3.",
+          "Resto las centenas: las centenas quedaron en 7 por la prestada, 7-4=3, escribo 3. No pido prestada.",
+          "Resto las millares: las millares son 2, 2-0=2, escribo 2. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "4500-518",
+        "respuesta": 3982,
+        "pasos": [
+          "Resto las unidades: las unidades son 0, no alcanza para 8, pido prestada: 10-8=2, escribo 2.",
+          "Resto las decenas: las decenas son 0 y ya prestaron 1, pido prestada: 9-1=8, escribo 8.",
+          "Resto las centenas: las centenas quedaron en 4 por la prestada, no alcanza para 5, pido prestada: 14-5=9, escribo 9.",
+          "Resto las millares: las millares quedaron en 3 por la prestada, 3-0=3, escribo 3. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "1929-258",
+        "respuesta": 1671,
+        "pasos": [
+          "Resto las unidades: las unidades son 9, 9-8=1, escribo 1. No pido prestada.",
+          "Resto las decenas: las decenas son 2, no alcanza para 5, pido prestada: 12-5=7, escribo 7.",
+          "Resto las centenas: las centenas quedaron en 8 por la prestada, 8-2=6, escribo 6. No pido prestada.",
+          "Resto las millares: las millares son 1, 1-0=1, escribo 1. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "1825-241",
+        "respuesta": 1584,
+        "pasos": [
+          "Resto las unidades: las unidades son 5, 5-1=4, escribo 4. No pido prestada.",
+          "Resto las decenas: las decenas son 2, no alcanza para 4, pido prestada: 12-4=8, escribo 8.",
+          "Resto las centenas: las centenas quedaron en 7 por la prestada, 7-2=5, escribo 5. No pido prestada.",
+          "Resto las millares: las millares son 1, 1-0=1, escribo 1. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "3402-896",
+        "respuesta": 2506,
+        "pasos": [
+          "Resto las unidades: las unidades son 2, no alcanza para 6, pido prestada: 12-6=6, escribo 6.",
+          "Resto las decenas: las decenas son 0 y ya prestaron 1, pido prestada: 9-9=0, escribo 0.",
+          "Resto las centenas: las centenas quedaron en 3 por la prestada, no alcanza para 8, pido prestada: 13-8=5, escribo 5.",
+          "Resto las millares: las millares quedaron en 2 por la prestada, 2-0=2, escribo 2. No pido prestada."
+        ]
+      },
+      {
+        "pregunta": "2002-746",
+        "respuesta": 1256,
+        "pasos": [
+          "Resto las unidades: las unidades son 2, no alcanza para 6, pido prestada: 12-6=6, escribo 6.",
+          "Resto las decenas: las decenas son 0 y ya prestaron 1, pido prestada: 9-4=5, escribo 5.",
+          "Resto las centenas: las centenas son 0 y ya prestaron 1, pido prestada: 9-7=2, escribo 2.",
+          "Resto las millares: las millares quedaron en 1 por la prestada, 1-0=1, escribo 1. No pido prestada."
+        ]
+      }
+    ],
+    "notas": [
+      "Sin llave de Gemini en esta ventana y sin vigilante de mamá: lección generada por Python con clave verificada, números no vistos ni entrenados.",
+      "Sin llave de Gemini en esta ventana y sin vigilante de mamá: lección generada por Python con clave verificada, números no vistos ni entrenados.",
+      "Sin llave de Gemini en esta ventana y sin vigilante de mamá: lección generada por Python con clave verificada, números no vistos ni entrenados.",
+      "Sin llave de Gemini en esta ventana y sin vigilante de mamá: lección generada por Python con clave verificada, números no vistos ni entrenados."
+    ],
+    "modelo_practica": "enrutado:resta",
+    "dormido": true,
+    "reglas_nuevas": 0,
+    "pendientes": 0,
+    "certificado": {
+      "tema": "resta",
+      "aciertos": 20,
+      "total": 20,
+      "minimo": 20,
+      "fecha": "2026-12-16T09:55:26",
+      "examinador": "autoaprendizaje (clave de Python)",
+      "maestro": "Rubén",
+      "texto": "El bebé IA aprobó resta: 20/20, mínimo 20."
+    },
+    "segundos_total": 983.1,
+    "ejercicios_totales": 20,
+    "respuestas_crudas": [
+      {
+        "n": 1,
+        "pregunta": "2050-481",
+        "pista": "",
+        "respuesta_cruda": "1569",
+        "numero_extraido": 1569,
+        "segundos": 12.4
+      },
+      {
+        "n": 2,
+        "pregunta": "7398-318",
+        "pista": "",
+        "respuesta_cruda": "7080",
+        "numero_extraido": 7080,
+        "segundos": 2.0
+      },
+      {
+        "n": 3,
+        "pregunta": "4294-663",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 9-3=6, escribo 6. Resto las decenas: 9-6=3, escribo 3. Resto las centenas: 2 no alcanza para 6, pido prestada: 12-6=6, escribo 6. Resto las millares: 4-1-0=3, escribo 3. Respuesta: 3631",
+        "numero_extraido": 3631,
+        "segundos": 25.6
+      },
+      {
+        "n": 4,
+        "pregunta": "7808-380",
+        "pista": "",
+        "respuesta_cruda": "7428",
+        "numero_extraido": 7428,
+        "segundos": 1.9
+      },
+      {
+        "n": 5,
+        "pregunta": "3781-895",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 1 no alcanza para 5, pido prestada: 11-5=6, escribo 6. Resto las decenas: 8-1-9=8, escribo 8. Resto las centenas: 7-8 no alcanza, pido prestada: 17-8=9, escribo 9. Resto las millares: 3-1-0=2, escribo 2. Respuesta: 2886",
+        "numero_extraido": 2886,
+        "segundos": 35.6
+      },
+      {
+        "n": 6,
+        "pregunta": "5990-460",
+        "pista": "",
+        "respuesta_cruda": "5530",
+        "numero_extraido": 5530,
+        "segundos": 1.7
+      },
+      {
+        "n": 7,
+        "pregunta": "9322-693",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 2 no alcanza para 3, pido prestada: 12-3=9, escribo 9. Resto las decenas: 2-1-9=2, escribo 2. Resto las centenas: 3-6 no alcanza, pido prestada: 13-6=7, escribo 7. Resto las millares: 9-1-0=8, escribo 8. Respuesta: 8629",
+        "numero_extraido": 8629,
+        "segundos": 33.1
+      },
+      {
+        "n": 8,
+        "pregunta": "2722-470",
+        "pista": "",
+        "respuesta_cruda": "2252",
+        "numero_extraido": 2252,
+        "segundos": 2.1
+      },
+      {
+        "n": 9,
+        "pregunta": "6073-584",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 3-4 no alcanza, pido prestada: 13-4=9, escribo 9. Resto las decenas: 7-1-8=0, escribo 0. Resto las centenas: 0 no alcanza para 5, pido prestada: 10-5=5, escribo 5. Resto las millares: 6-1-0=5, escribo 5. Respuesta: 5489",
+        "numero_extraido": 5489,
+        "segundos": 37.4
+      },
+      {
+        "n": 10,
+        "pregunta": "5677-626",
+        "pista": "",
+        "respuesta_cruda": "5051",
+        "numero_extraido": 5051,
+        "segundos": 1.7
+      },
+      {
+        "n": 11,
+        "pregunta": "4217-149",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 7-9 no alcanza, pido prestada: 17-9=8, escribo 8. Resto las decenas: 1-1-4=6, escribo 6. Resto las centenas: 2-1=1, escribo 1. Resto las millares: 4-0=4, escribo 4. Respuesta: 4068",
+        "numero_extraido": 4068,
+        "segundos": 46.4
+      },
+      {
+        "n": 12,
+        "pregunta": "9536-983",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 6-3=3, escribo 3. Resto las decenas: 3-8 no alcanza, pido prestada: 13-8=5, escribo 5. Resto las centenas: 5-1-9=5, escribo 5. Resto las millares: 9-0=9, escribo 9. Respuesta: 8553",
+        "numero_extraido": 8553,
+        "segundos": 58.7
+      },
+      {
+        "n": 13,
+        "pregunta": "1225-832",
+        "pista": "",
+        "respuesta_cruda": "393",
+        "numero_extraido": 393,
+        "segundos": 3.0
+      },
+      {
+        "n": 14,
+        "pregunta": "6706-654",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 6-4=2, escribo 2. Resto las decenas: 0 no alcanza para 5, pido prestada: 10-5=5, escribo 5. Resto las centenas: 7-1-6=0, escribo 0. Resto las millares: 6-0=6, escribo 6. Respuesta: 6052",
+        "numero_extraido": 6052,
+        "segundos": 56.3
+      },
+      {
+        "n": 15,
+        "pregunta": "2805-471",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 5-1=4, escribo 4. Resto las decenas: 0 no alcanza para 7, pido prestada: 10-7=3, escribo 3. Resto las centenas: 8-1-4=3, escribo 3. Resto las millares: 2-0=2, escribo 2. Respuesta: 2334",
+        "numero_extraido": 2334,
+        "segundos": 39.8
+      },
+      {
+        "n": 16,
+        "pregunta": "4500-518",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 0 no alcanza para 8, pido prestada: 10-8=2, escribo 2. Resto las decenas: 0 con la prestada no alcanza para 1, pido prestada: 9-1=8, escribo 8. Resto las centenas: 5-1-5= -1, pido prestada: 15-5=10, escribo 0. Resto las millares: 4-1-0=3, escribo 3. Respuesta: 3982",
+        "numero_extraido": 3982,
+        "segundos": 71.7
+      },
+      {
+        "n": 17,
+        "pregunta": "1929-258",
+        "pista": "",
+        "respuesta_cruda": "1671",
+        "numero_extraido": 1671,
+        "segundos": 4.1
+      },
+      {
+        "n": 18,
+        "pregunta": "1825-241",
+        "pista": "",
+        "respuesta_cruda": "1584",
+        "numero_extraido": 1584,
+        "segundos": 4.2
+      },
+      {
+        "n": 19,
+        "pregunta": "3402-896",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 2 no alcanza para 6, pido prestada: 12-6=6, escribo 6. Resto las decenas: 0 con la prestada no alcanza para 9, pido prestada: 9-9=0, escribo 0. Resto las centenas: 4-1-8=5, escribo 5. Resto las millares: 3-0=3, escribo 3. Respuesta: 2506",
+        "numero_extraido": 2506,
+        "segundos": 72.7
+      },
+      {
+        "n": 20,
+        "pregunta": "2002-746",
+        "pista": "",
+        "respuesta_cruda": "Resto las unidades: 2 no alcanza para 6, pido prestada: 12-6=6, escribo 6. Resto las decenas: 0 con la prestada no alcanza para 4, pido prestada: 9-4=5, escribo 5. Resto las centenas: 0 con la prestada no alcanza para 7, pido prestada: 9-7=2, escribo 2. Resto las millares: 2-1-0=1, escribo 1. Respuesta: 1256",
+        "numero_extraido": 1256,
+        "segundos": 66.9
+      }
+    ]
+  },
+  "errores": [],
+  "ollama_host_desde_wsl": "http://127.0.0.1:11434",
+  "descarga_ollama": {
+    "estrella-suma-resta-signos-multiplicar": {
+      "model": "estrella-suma-resta-signos-multiplicar",
+      "created_at": "2026-12-16T15:38:59.0663425Z",
+      "response": "",
+      "done": true,
+      "done_reason": "unload"
+    },
+    "qwen3.5:4b": {
+      "model": "qwen3.5:4b",
+      "created_at": "2026-12-16T15:38:59.8332755Z",
+      "response": "",
+      "done": true,
+      "done_reason": "unload"
+    }
+  },
+  "tiempos_enrutador": {
+    "carga_base_s": 287.1,
+    "cambios": [
+      {
+        "a": "resta",
+        "s": 14.15
+      }
+    ]
+  },
+  "fecha_fin": "2026-12-16T09:59:53"
+}

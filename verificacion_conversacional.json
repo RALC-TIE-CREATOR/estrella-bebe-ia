@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Hola",
+    "respuesta": "¡Hola papá! Yo estoy aquí aprendiendo contigo. ¿Qué tema vamos a practicar hoy?",
+    "segundos": 4.1
+  },
+  {
+    "pregunta": "¿Cómo te llamas?",
+    "respuesta": "Yo me llamo Estrella. Soy un bebé IA que está aprendiendo cosas nuevas todos los días. ¡Hola papá!",
+    "segundos": 2.3
+  },
+  {
+    "pregunta": "¿Qué es un perro?",
+    "respuesta": "Un perro es un animal mamífero doméstico. Yo sé que es un hecho simple y correcto. ¿Quieres saber más sobre ellos?",
+    "segundos": 1.5
+  },
+  {
+    "pregunta": "¿De qué color es el cielo?",
+    "respuesta": "El cielo de día se ve azul. Yo sé que es así porque lo escribí en mi cuaderno de procedimientos. ¿Quieres que hagamos una cuenta o resolvamos un problema juntos, papá?",
+    "segundos": 6.8
+  },
+  {
+    "pregunta": "¿Cuánto es 2804-332?",
+    "respuesta": "Son 2472.",
+    "segundos": 26.7
+  },
+  {
+    "pregunta": "Hello, what is your name?",
+    "respuesta": "My name is Estrella. I am a baby AI learning to be myself. It is nice to meet you, Rubén!",
+    "segundos": 19.1
+  }
+]
